@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><style id="qw-theme">:root {
+  --color-bg: #121218 !important;
+  --color-text: #e4e4ed !important;
+  --chat-column-base: 720px !important;
+  --chat-column-max: 720px !important;
+  --color-navbar-bg: #1a1a24 !important;
+  --color-navbar-fg: #e4e4ed !important;
+  --color-navbar-divider: #ffffff1f !important;
+  --color-leftnav-bg: #1a1a24 !important;
+  --color-bg-chat-view: #121218 !important;
+  --color-bg-secondary: #1a1a24 !important;
+  --color-bg-tertiary: #1e1e2a !important;
+  --color-bg-hover: #2a2a38 !important;
+  --color-surface: #1e1e2a !important;
+  --color-surface-hover: #2a2a38 !important;
+  --color-surface-active: #353546 !important;
+  --color-border: #ffffff1f !important;
+  --color-border-light: #ffffff0f !important;
+  --color-border-strong: #3a3a4e !important;
+  --background-toggle-off-default: #fff0 !important;
+  --color-primary: #8575ff !important;
+  --color-primary-dark: #4200db !important;
+  --color-primary-light: #8575ff !important;
+  --color-primary-bg: color-mix(in srgb, #8575ff 15%, transparent) !important;
+  --color-primary-hover-border: #4200db !important;
+  --color-nav-icon-active: #8575ff !important;
+  --color-nav-hover-border: #8575ff !important;
+  --color-primary-alpha-3: color-mix(in srgb, #8575ff 3%, transparent) !important;
+  --color-primary-alpha-5: color-mix(in srgb, #8575ff 5%, transparent) !important;
+  --color-primary-alpha-8: color-mix(in srgb, #8575ff 8%, transparent) !important;
+  --color-primary-alpha-12: color-mix(in srgb, #8575ff 12%, transparent) !important;
+  --color-primary-alpha-15: color-mix(in srgb, #8575ff 15%, transparent) !important;
+  --color-primary-alpha-20: color-mix(in srgb, #8575ff 20%, transparent) !important;
+  --color-primary-alpha-25: color-mix(in srgb, #8575ff 25%, transparent) !important;
+  --color-primary-alpha-30: color-mix(in srgb, #8575ff 30%, transparent) !important;
+  --color-primary-alpha-40: color-mix(in srgb, #8575ff 40%, transparent) !important;
+  --color-primary-alpha-50: color-mix(in srgb, #8575ff 50%, transparent) !important;
+  --color-primary-alpha-60: color-mix(in srgb, #8575ff 60%, transparent) !important;
+  --color-primary-subtle: color-mix(in srgb, #8575ff 25%, transparent) !important;
+  --color-primary-border: color-mix(in srgb, #8575ff 50%, transparent) !important;
+  --color-focus-ring: #8575ff !important;
+  --color-sidebar-hover: color-mix(in srgb, #8575ff 15%, transparent) !important;
+  --color-sidebar-hover-solid: color-mix(in srgb, #8575ff 12%, #121218) !important;
+  --block-selection-outline-offset: 2px !important;
+  --color-accent: #8575ff !important;
+  --color-accent-foreground: #8575ff !important;
+  --color-accent-dark: #4200db !important;
+  --color-accent-light: color-mix(in srgb, #8575ff 15%, transparent) !important;
+  --color-accent-inverse: #fff !important;
+  --color-link: #8575ff !important;
+  --color-brand-ai-gradient-start: #6842ff !important;
+  --color-brand-ai-gradient-mid: #d600ba !important;
+  --color-brand-ai-gradient-end: #ff4b14 !important;
+  --color-brand-kiro: #9147ff !important;
+  --color-primary-gradient-end: color-mix(in srgb, #8575ff 35%, transparent) !important;
+  --color-primary-bg-solid: #1a1530 !important;
+  --color-user-bubble: #333843 !important;
+  --color-user-bubble-text: #e4e4ed !important;
+  --color-text-secondary: #a0a0b4 !important;
+  --color-text-tertiary: #8a8a9a !important;
+  --color-text-muted: #8a8a9a !important;
+  --color-text-on-primary: #fff !important;
+  --color-success: #4ade80 !important;
+  --color-success-dark: #00802f !important;
+  --color-success-light: #d9ffd6 !important;
+  --color-success-hover: #005c26 !important;
+  --color-success-bg: #1c2c22 !important;
+  --color-success-border: #0e3d1c !important;
+  --color-success-foreground: #4ade80 !important;
+  --color-success-dark-foreground: #00802f !important;
+  --color-success-text: #4ade80 !important;
+  --color-error: #ff6b6b !important;
+  --color-error-dark: #db0000 !important;
+  --color-error-light: #ffe0e0 !important;
+  --color-error-hover: #3b1a24 !important;
+  --color-error-bg: #3b1a24 !important;
+  --color-error-border: #5e1a24 !important;
+  --color-error-active-border: #db0000 !important;
+  --color-error-foreground: #ff6b6b !important;
+  --color-error-dark-foreground: #db0000 !important;
+  --color-error-inverse: #fff !important;
+  --color-error-text: #ff6b6b !important;
+  --color-warning: #fbbf24 !important;
+  --color-warning-dark: #573a00 !important;
+  --color-warning-light: #fffbbd !important;
+  --color-warning-hover: #db9200 !important;
+  --color-warning-bg: #3d3520 !important;
+  --color-warning-border: #5e4a1a !important;
+  --color-warning-foreground: #fbbf24 !important;
+  --color-warning-dark-foreground: #573a00 !important;
+  --color-warning-inverse: #573a00 !important;
+  --color-surface-warning: #fffbbd !important;
+  --color-text-warning: #573a00 !important;
+  --color-info: #60a5fa !important;
+  --color-info-dark: #006ce0 !important;
+  --color-info-light: #d1f1ff !important;
+  --color-info-hover: #003b8f !important;
+  --color-info-bg: #1a2a42 !important;
+  --color-info-border: #0f3d6e !important;
+  --color-info-foreground: #60a5fa !important;
+  --color-info-dark-foreground: #002a66 !important;
+  --color-info-inverse: #fff !important;
+  --color-overlay: #000000b3 !important;
+  --color-shadow: #0000004d !important;
+  --color-hover: #ffffff0d !important;
+  --color-tooltip-bg: #1e1e2af2 !important;
+  --color-tooltip-text: #e4e4ed !important;
+  --color-voice-purple: #8575ff !important;
+  --color-voice-purple-dark: #4200db !important;
+  --color-voice-purple-light: #8575ff !important;
+  --color-voice-red: #ff6b6b !important;
+  --color-voice-red-dark: #db0000 !important;
+  --color-voice-amber: #fbbf24 !important;
+  --color-voice-purple-glow: #8575ff66 !important;
+  --color-voice-red-glow: #db000066 !important;
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace !important;
+  --text-2xs: .5625rem !important;
+  --text-xs: .625rem !important;
+  --text-sm: .6875rem !important;
+  --text-base: .75rem !important;
+  --text-md: .8125rem !important;
+  --text-lg: .875rem !important;
+  --text-xl: 1rem !important;
+  --text-2xl: 1.125rem !important;
+  --text-3xl: 1.25rem !important;
+  --text-4xl: 1.5rem !important;
+  --text-5xl: 2rem !important;
+  --spacing-1: calc(.25rem * 1) !important;
+  --spacing-1-5: calc(.25rem * 1.5) !important;
+  --spacing-2: calc(.25rem * 2) !important;
+  --spacing-3: calc(.25rem * 3) !important;
+  --spacing-4: calc(.25rem * 4) !important;
+  --spacing-5: calc(.25rem * 5) !important;
+  --spacing-6: calc(.25rem * 6) !important;
+  --spacing-7: calc(.25rem * 7) !important;
+  --spacing-8: calc(.25rem * 8) !important;
+  --spacing-9: calc(.25rem * 9) !important;
+  --spacing-10: calc(.25rem * 10) !important;
+  --border-radius-rounded-lg: 8px !important;
+  --radius-sm: 6px !important;
+  --radius-md: 10px !important;
+  --radius-card: 12px !important;
+  --radius-lg: 16px !important;
+  --radius-pill: 8px !important;
+  --shadow-sm: 0 1px 2px #0003 !important;
+  --shadow-md: 0 4px 12px #0000004d !important;
+  --shadow-lg: 0 4px 16px 4px #0006, 0 2px 6px 1px #0006 !important;
+  --color-success-bg-solid: #1a3d28 !important;
+  --color-error-bg-solid: #4a2028 !important;
+  --color-error-border-solid: #5e1a24 !important;
+  --color-warning-bg-solid: #4a3a1e !important;
+  --color-warning-text: #fbbf24 !important;
+  --color-info-bg-solid: #1a3050 !important;
+  --color-info-bg-solid-alt: #222240 !important;
+  --color-info-text: #60a5fa !important;
+  --color-info-text-alt: #818cf8 !important;
+  --color-emerald: #34d399 !important;
+  --color-teal: #5eead4 !important;
+  --color-code-bg: #1e1e2a !important;
+  --color-code-header-bg: #252535 !important;
+  --color-code-text: #e4e4ed !important;
+  --color-code-border: #2e2e3e !important;
+  --color-code-muted: #6e6e82 !important;
+  --color-inline-code-bg: #1e1e2a !important;
+  --color-inline-code-text: #e4e4ed !important;
+  --color-inline-code-border: #2e2e3e !important;
+  --color-scrollbar-thumb: #3a3a4e !important;
+  --color-scrollbar-track: transparent !important;
+  --qs-data-cat-01: #6366f1 !important;
+  --qs-data-cat-02: #f59e0b !important;
+  --qs-data-cat-03: #06b6d4 !important;
+  --qs-data-cat-04: #a78bfa !important;
+  --qs-data-cat-05: #22c55e !important;
+  --qs-data-cat-06: #0284c7 !important;
+  --qs-data-cat-07: #e879f9 !important;
+  --qs-data-cat-08: #a3e635 !important;
+  --qs-data-cat-09: #60a5fa !important;
+  --qs-data-cat-10: #f9a8d4 !important;
+  --qs-data-cat-11: #f97316 !important;
+  --qs-data-cat-12: #5eead4 !important;
+  --qs-data-cat-other: #a3a3a3 !important;
+  --qs-content: #06080b !important;
+  --qs-main: #131920 !important;
+  --qs-primary-foreground: #f9f9fb !important;
+  --qs-secondary-foreground: #b4b4bb !important;
+  --qs-tertiary-foreground: #8a8a9a !important;
+  --qs-placeholder-foreground: #b4b4bb !important;
+  --qs-divider: #333843 !important;
+  --qs-default-border: #8c8c94 !important;
+  --qs-neutral-soft: #656871 !important;
+  --qs-neutral-gray-50: #1e1e2a !important;
+  --qs-tertiary-background: #1e1e2a !important;
+  --qs-action-hover: #1b232d !important;
+  --qs-primary-default: #8575ff !important;
+  --qs-primary-dark: #d2ccff !important;
+  --qs-primary-medium: #b2a8ff !important;
+  --qs-primary-light: #1b0051 !important;
+  --qs-primary-inverse: #06080b !important;
+  --qs-success-default: #2bb534 !important;
+  --qs-success-dark: #aeffa8 !important;
+  --qs-success-light: #001708 !important;
+  --qs-error-default: #ff7a7a !important;
+  --qs-error-dark: #ffe0e0 !important;
+  --qs-warning-default: #ffe347 !important;
+  --qs-warning-dark: #fffbbd !important;
+  --qs-warning-light: #271a00 !important;
+  --qs-info-default: #42b4ff !important;
+  --qs-info-dark: #b8e7ff !important;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --safe-top: 0px !important;
+  --safe-bottom: 0px !important;
+  --safe-left: 0px !important;
+  --safe-right: 0px !important;
+  --qs-action-active: #1b0051 !important;
+  --qs-action-active-hover: #35009e !important;
+  --qs-action-disabled: #1b232d !important;
+  --qs-active-border: #8575ff !important;
+  --qs-application-navbar: #8575ff !important;
+  --qs-application-navbar-dark: #d2ccff !important;
+  --qs-application-navbar-foreground: #06080b !important;
+  --qs-application-navbar-light: #1b0051 !important;
+  --qs-automation-dark: #ffccf8 !important;
+  --qs-automation-default: #ff57e9 !important;
+  --qs-automation-light: #1a0015 !important;
+  --qs-automation-medium: #d600ba !important;
+  --qs-automation-soft: #660052 !important;
+  --qs-avatar-blue-bg: #000e23 !important;
+  --qs-avatar-blue-fg: #b8e7ff !important;
+  --qs-avatar-fuchsia-bg: #19001d !important;
+  --qs-avatar-fuchsia-fg: #f8c7ff !important;
+  --qs-avatar-green-bg: #001708 !important;
+  --qs-avatar-green-fg: #aeffa8 !important;
+  --qs-avatar-neutral-bg: #333843 !important;
+  --qs-avatar-neutral-fg: #f9f9fb !important;
+  --qs-avatar-orange-bg: #2b0a00 !important;
+  --qs-avatar-orange-fg: #ffc0ad !important;
+  --qs-avatar-pink-bg: #1a0015 !important;
+  --qs-avatar-pink-fg: #ffccf8 !important;
+  --qs-avatar-primary-bg: #1b0051 !important;
+  --qs-avatar-primary-fg: #d2ccff !important;
+  --qs-avatar-red-bg: #370000 !important;
+  --qs-avatar-red-fg: #ffe0e0 !important;
+  --qs-avatar-violet-bg: #180030 !important;
+  --qs-avatar-violet-fg: #e8d1ff !important;
+  --qs-avatar-yellow-bg: #271a00 !important;
+  --qs-avatar-yellow-fg: #fffbbd !important;
+  --qs-blue-100: #e2ebff !important;
+  --qs-blue-1000: #060d27 !important;
+  --qs-blue-200: #c2d5ff !important;
+  --qs-blue-300: #9fbdff !important;
+  --qs-blue-400: #7ea0fc !important;
+  --qs-blue-50: #fafbff !important;
+  --qs-blue-500: #517df6 !important;
+  --qs-blue-600: #2d5fe8 !important;
+  --qs-blue-700: #1d3cb9 !important;
+  --qs-blue-800: #162c85 !important;
+  --qs-blue-900: #102165 !important;
+  --qs-blue-950: #0b1746 !important;
+  --qs-brand: #06080b !important;
+  --qs-brand-foreground: #f9f9fb !important;
+  --qs-brand-navbar: #f9f9fb !important;
+  --qs-brand-navbar-dark: #fff !important;
+  --qs-brand-navbar-foreground: #06080b !important;
+  --qs-brand-navbar-light: #333843 !important;
+  --qs-coachmark: #42b4ff !important;
+  --qs-connection-dark: #ffc0ad !important;
+  --qs-connection-default: #ff6a3d !important;
+  --qs-connection-light: #2b0a00 !important;
+  --qs-connection-soft: #661800 !important;
+  --qs-content-inverse: #dedee3 !important;
+  --qs-content-inverse-active: #f9f9fb !important;
+  --qs-contrast-foreground: #f9f9fb !important;
+  --qs-control-selected-bg: #8575ff !important;
+  --qs-control-selected-hover-bg: #d2ccff !important;
+  --qs-darkpurple1-100: #eee1ef !important;
+  --qs-darkpurple1-1000: #130b14 !important;
+  --qs-darkpurple1-200: #dcc0dd !important;
+  --qs-darkpurple1-300: #c99ecc !important;
+  --qs-darkpurple1-400: #b57ab8 !important;
+  --qs-darkpurple1-50: #f8f2f8 !important;
+  --qs-darkpurple1-500: #97529b !important;
+  --qs-darkpurple1-600: #754078 !important;
+  --qs-darkpurple1-700: #542e57 !important;
+  --qs-darkpurple1-800: #472749 !important;
+  --qs-darkpurple1-900: #341c35 !important;
+  --qs-darkpurple1-950: #241325 !important;
+  --qs-darkpurple2-100: #f1e3fc !important;
+  --qs-darkpurple2-1000: #1b042f !important;
+  --qs-darkpurple2-200: #e7d0fb !important;
+  --qs-darkpurple2-300: #d6b0f8 !important;
+  --qs-darkpurple2-400: #be81f3 !important;
+  --qs-darkpurple2-50: #f8f1fe !important;
+  --qs-darkpurple2-500: #a652ef !important;
+  --qs-darkpurple2-600: #8e24eb !important;
+  --qs-darkpurple2-700: #7413c9 !important;
+  --qs-darkpurple2-800: #580e98 !important;
+  --qs-darkpurple2-900: #36095d !important;
+  --qs-darkpurple2-950: #260642 !important;
+  --qs-data-categorical-01: #6366f1 !important;
+  --qs-data-categorical-02: #f59e0b !important;
+  --qs-data-categorical-03: #06b6d4 !important;
+  --qs-data-categorical-04: #a78bfa !important;
+  --qs-data-categorical-05: #22c55e !important;
+  --qs-data-categorical-06: #0284c7 !important;
+  --qs-data-categorical-07: #e879f9 !important;
+  --qs-data-categorical-08: #a3e635 !important;
+  --qs-data-categorical-09: #60a5fa !important;
+  --qs-data-categorical-10: #f9a8d4 !important;
+  --qs-data-categorical-11: #f97316 !important;
+  --qs-data-categorical-12: #5eead4 !important;
+  --qs-data-categorical-other: #a3a3a3 !important;
+  --qs-data-divergent-negative: #fb923c !important;
+  --qs-data-divergent-positive: #818cf8 !important;
+  --qs-data-divergent-red-green-negative: #f87171 !important;
+  --qs-data-divergent-red-green-positive: #4ade80 !important;
+  --qs-data-missing: #404040 !important;
+  --qs-data-sentiment-neutral: #a3a3a3 !important;
+  --qs-data-sentiment-warning: #ffe347 !important;
+  --qs-data-sequential-duochromatic-high: #6366f1 !important;
+  --qs-data-sequential-duochromatic-low: #ddd6fe !important;
+  --qs-data-sequential-monochromatic-high: #818cf8 !important;
+  --qs-default-badge: #656871 !important;
+  --qs-default-badge-dot: #b4b4bb !important;
+  --qs-dimension: #8575ff !important;
+  --qs-dimension-experimental: #8575ff !important;
+  --qs-dimension-experimental-foreground: #8575ff !important;
+  --qs-dimension-foreground: #06080b !important;
+  --qs-disabled: #8c8c94 !important;
+  --qs-disabled-border: #333843 !important;
+  --qs-disabled-foreground: #656871 !important;
+  --qs-divider-light: #1b232d !important;
+  --qs-error-active-border: #ff7a7a !important;
+  --qs-error-border: #370000 !important;
+  --qs-error-foreground: #ff7a7a !important;
+  --qs-error-inverse: #06080b !important;
+  --qs-error-light: #370000 !important;
+  --qs-error-medium: #ff9e9e !important;
+  --qs-error-soft: #700000 !important;
+  --qs-focus-offset: 1px !important;
+  --qs-font-base-letter-spacing: .15px !important;
+  --qs-font-display: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-family: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-gradient-automation-light-stop: #1a0015 !important;
+  --qs-gradient-automation-medium-stop: #d600ba !important;
+  --qs-gradient-automation-stop: #ff57e9 !important;
+  --qs-gradient-connection-light-stop: #2b0a00 !important;
+  --qs-gradient-connection-stop: #ff6a3d !important;
+  --qs-gradient-insight-light-stop: #19001d !important;
+  --qs-gradient-insight-stop: #ec70ff !important;
+  --qs-gradient-visualization-light-stop: #180030 !important;
+  --qs-gradient-visualization-stop: #bf80ff !important;
+  --qs-green-100: #ccffd8 !important;
+  --qs-green-1000: #001409 !important;
+  --qs-green-200: #a9efba !important;
+  --qs-green-300: #84d39a !important;
+  --qs-green-400: #71c68c !important;
+  --qs-green-50: #f0fff3 !important;
+  --qs-green-500: #5bbe7a !important;
+  --qs-green-600: #3c955a !important;
+  --qs-green-700: #227340 !important;
+  --qs-green-800: #00441f !important;
+  --qs-green-900: #003317 !important;
+  --qs-green-950: #002410 !important;
+  --qs-grid-gap: 16px !important;
+  --qs-grid-gap-xl: 24px !important;
+  --qs-hero-banner-button-hover: color-mix(in srgb, #06080b, transparent 60%) !important;
+  --qs-hover-border: #dedee3 !important;
+  --qs-info-inverse: #06080b !important;
+  --qs-info-light: #000e23 !important;
+  --qs-info-medium: #75cfff !important;
+  --qs-info-soft: #002a66 !important;
+  --qs-insight-dark: #f8c7ff !important;
+  --qs-insight-default: #ec70ff !important;
+  --qs-insight-light: #19001d !important;
+  --qs-insight-soft: #590066 !important;
+  --qs-main-foreground: #f9f9fb !important;
+  --qs-main-secondary-foreground: #b4b4bb !important;
+  --qs-measure: #2bb534 !important;
+  --qs-measure-experimental: #ffe347 !important;
+  --qs-measure-experimental-foreground: #ffe347 !important;
+  --qs-measure-foreground: #06080b !important;
+  --qs-neutral-0: #fff !important;
+  --qs-neutral-100: #f5f3ef !important;
+  --qs-neutral-1000: #0b0a0a !important;
+  --qs-neutral-200: #ece9e4 !important;
+  --qs-neutral-300: #e2dfda !important;
+  --qs-neutral-400: #cdc9c1 !important;
+  --qs-neutral-50: #faf9f7 !important;
+  --qs-neutral-500: #adaaa3 !important;
+  --qs-neutral-600: #94918b !important;
+  --qs-neutral-700: #7d7a73 !important;
+  --qs-neutral-800: #5e5b56 !important;
+  --qs-neutral-900: #302f2c !important;
+  --qs-neutral-950: #151310 !important;
+  --qs-neutral-black: #fff !important;
+  --qs-neutral-dark: #dedee3 !important;
+  --qs-neutral-deep: #b4b4bb !important;
+  --qs-neutral-default: #333843 !important;
+  --qs-neutral-light: #1b232d !important;
+  --qs-neutral-lightest: #131920 !important;
+  --qs-neutral-medium: #8c8c94 !important;
+  --qs-neutral-strong: #f9f9fb !important;
+  --qs-neutral-white: #06080b !important;
+  --qs-overlay: color-mix(in srgb, #131920, transparent 50%) !important;
+  --qs-popover-border: #1b232d !important;
+  --qs-primary-inverse-foreground: #06080b !important;
+  --qs-primary-soft: #35009e !important;
+  --qs-progress-active: #8575ff !important;
+  --qs-red-100: #ffe4e1 !important;
+  --qs-red-1000: #240004 !important;
+  --qs-red-200: #ffc7c2 !important;
+  --qs-red-300: #ffa099 !important;
+  --qs-red-400: #eb6560 !important;
+  --qs-red-50: #fff6f5 !important;
+  --qs-red-500: #c33c38 !important;
+  --qs-red-600: #aa2b2b !important;
+  --qs-red-700: #8a0f0f !important;
+  --qs-red-800: #6e000d !important;
+  --qs-red-900: #57000a !important;
+  --qs-red-950: #3d0007 !important;
+  --qs-secondary: #333843 !important;
+  --qs-secondary-dark: #656871 !important;
+  --qs-secondary-light: #1b232d !important;
+  --qs-shadow: #00000029 !important;
+  --qs-shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --qs-shadow-md: 0 0 2px 0 #00000029, 0 2px 8px 1px #00000029 !important;
+  --qs-shadow-pin-left: inset -4px 0 4px -4px #00000029 !important;
+  --qs-shadow-pin-right: inset 4px 0 4px -4px #00000029 !important;
+  --qs-shadow-sm: 0 0 2px 0 #00000029, 0 0 4px 0 #00000029 !important;
+  --qs-shadow-xl: 0 4px 8px 2px #00000029, 0 6px 20px 4px #00000029 !important;
+  --qs-spice: #ff9800 !important;
+  --qs-success-inverse: #06080b !important;
+  --qs-success-medium: #62ff57 !important;
+  --qs-success-soft: #00471e !important;
+  --qs-tag-default: #333843 !important;
+  --qs-tag-soft-border: #656871 !important;
+  --qs-toggle-tile-lg: calc(.25rem * 15) !important;
+  --qs-toggle-tile-md: calc(.25rem * 12) !important;
+  --qs-toggle-tile-sm: calc(.25rem * 8) !important;
+  --qs-transparent: transparent !important;
+  --qs-visualization-dark: #e8d1ff !important;
+  --qs-visualization-default: #bf80ff !important;
+  --qs-visualization-light: #180030 !important;
+  --qs-visualization-soft: #45008a !important;
+  --qs-warning-experimental: #ffe347 !important;
+  --qs-warning-experimental-light: #271a00 !important;
+  --qs-warning-experimental-light-foreground: #271a00 !important;
+  --qs-warning-inverse: #fffbbd !important;
+  --qs-warning-medium: #fef571 !important;
+  --qs-warning-soft: #855900 !important;
+  --qs-width-modal-lg: 1136px !important;
+  --qs-width-modal-md: 600px !important;
+  --qs-width-modal-sm: 384px !important;
+  --qs-yellow-100: #fff5cf !important;
+  --qs-yellow-1000: #1f1100 !important;
+  --qs-yellow-200: #ffe79e !important;
+  --qs-yellow-300: #fbd86f !important;
+  --qs-yellow-400: #facb3d !important;
+  --qs-yellow-50: #fffcf0 !important;
+  --qs-yellow-500: #e2ac36 !important;
+  --qs-yellow-600: #ca8d2b !important;
+  --qs-yellow-700: #9d672f !important;
+  --qs-yellow-800: #7a4c19 !important;
+  --qs-yellow-900: #522e00 !important;
+  --qs-yellow-950: #381f00 !important;
+  --qs-duration-reorder: .125s !important;
+  --qs-ease-reorder: ease-in-out !important;
+  --z-subtask-modal: 10000 !important;
+  --z-above-subtask-modal: 10001 !important;
+}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy | MyNotch</title>
+<meta name="description" content="What MyNotch does with your data, in plain words.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&amp;family=Unbounded:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --page-bg:#0B0B0C; --page-card:#18181B; --page-card2:#222226; --page-line:#2A2A2E;
+  --page-text:#F4F4F5; --page-mute:#8E8E96; --page-acc:#3DDC97; --page-alert:#FF6B5B; --page-amber:#FF9F0A;
+  --page-sky1:#FF5E7E; --page-sky2:#FF9A4D; --page-sky3:#FFC56B;
+  --page-head:'Unbounded','Segoe UI Semibold','Segoe UI',system-ui,sans-serif;
+  --page-body:'Onest','Segoe UI',system-ui,-apple-system,sans-serif;
+  --page-mono:Consolas,'Cascadia Code',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--page-bg);color:var(--page-text);font-family:var(--page-body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--page-acc);text-underline-offset:3px}
+a:hover{color:var(--page-text)}
+:focus-visible{outline:2px solid var(--page-acc);outline-offset:3px}
+h1,h2,h3{font-family:var(--page-head);font-weight:700;line-height:1.12}
+.wrap{width:min(860px,100% - 40px);margin-inline:auto}
+.top{border-bottom:1px solid var(--page-line);background:rgba(11,11,12,.82)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:64px;width:min(1120px,100% - 40px)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--page-head);font-weight:700;font-size:17px;color:var(--page-text);text-decoration:none}
+.logo{width:30px;height:30px;border-radius:9px;background:var(--page-acc);color:#0B0B0C;display:grid;place-items:center;font-size:15px}
+.top .sp{flex:1}
+.back{color:var(--page-mute);text-decoration:none;font-size:15px}
+.back:hover{color:var(--page-text)}
+header.hd{padding:clamp(48px,8vw,90px) 0 20px}
+.eyebrow{font:600 14px var(--page-body);color:var(--page-acc);margin-bottom:14px}
+h1{font-size:clamp(30px,5.6vw,54px);letter-spacing:-.03em}
+.lede{margin-top:20px;color:var(--page-mute);font-size:19px;max-width:640px}
+.meta{margin-top:18px;font-size:14px;color:var(--page-mute)}
+.toc{margin:34px 0 8px;padding:20px 24px;background:var(--page-card);border:1px solid var(--page-line);border-radius:16px}
+.toc b{display:block;font-size:14px;color:var(--page-mute);margin-bottom:8px;font-weight:600}
+.toc ol{margin:0;padding-left:20px;columns:2;column-gap:32px;font-size:15.5px}
+.toc li{margin:4px 0}
+.toc a{color:var(--page-text);text-decoration:none}
+.toc a:hover{color:var(--page-acc)}
+main section{padding:34px 0;border-top:1px solid var(--page-line);margin-top:34px;scroll-margin-top:20px}
+main section:first-of-type{margin-top:26px}
+h2{font-size:clamp(21px,3vw,28px);letter-spacing:-.02em;margin-bottom:14px}
+h3{font-size:17px;margin:22px 0 8px;letter-spacing:-.01em}
+p{margin:0 0 14px;color:#D7D7DB}
+ul{margin:0 0 14px;padding-left:22px;color:#D7D7DB}
+li{margin:6px 0}
+.tbl{display:grid;margin:8px 0 18px;border:1px solid var(--page-line);border-radius:14px;overflow:hidden}
+.tbl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.3fr);gap:16px;padding:14px 18px;border-top:1px solid var(--page-line);font-size:15px;min-width:0}
+.tbl>div:first-child{border-top:0}
+.tbl>div.h{background:var(--page-card);color:var(--page-mute);font-size:13px;font-weight:600}
+.tbl b{font-weight:600}
+.tbl span{color:#D7D7DB;overflow-wrap:anywhere}
+.note{background:var(--page-card);border:1px solid var(--page-line);border-left:3px solid var(--page-acc);border-radius:12px;padding:14px 18px;margin:16px 0;color:#D7D7DB;font-size:15.5px}
+.todo{background:rgba(255,159,10,.10);border:1px solid rgba(255,159,10,.45);color:#FFD08A;border-radius:6px;padding:1px 7px;font-family:var(--page-mono);font-size:.92em}
+code{font-family:var(--page-mono);background:var(--page-card2);padding:2px 7px;border-radius:6px;font-size:.9em}
+footer{border-top:1px solid var(--page-line);padding:30px 0 60px;color:var(--page-mute);font-size:14px;margin-top:40px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:760px){.toc ol{columns:1}.tbl>div{grid-template-columns:minmax(0,1fr);gap:4px}.tbl>div.h{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span class="logo">M</span>MyNotch</a>
+  <span class="sp"></span>
+  <a class="back" href="index.html">← Back to the site</a>
+</div></div>
+
+<header class="hd"><div class="wrap">
+  <p class="eyebrow">Privacy policy</p>
+  <h1>What MyNotch does with your data</h1>
+  <p class="lede">MyNotch is a small Windows app. This page explains, in plain words, what it keeps on your PC, what it sends over the internet, and who it sends it to.</p>
+  <p class="meta">Last updated: 27 November 2026 · Applies to MyNotch 1.0 (early build) · Written for the version made on 27 November 2026</p>
+  <nav class="toc" aria-label="Contents"><b>On this page</b>
+    <ol>
+      <li><a href="#short">The short version</a></li>
+      <li><a href="#who">Who we are</a></li>
+      <li><a href="#local">What stays on your PC</a></li>
+      <li><a href="#sent">What is sent, and to whom</a></li>
+      <li><a href="#google">Google sign-in</a></li>
+      <li><a href="#ai">AI chat</a></li>
+      <li><a href="#none">What MyNotch never does</a></li>
+      <li><a href="#control">Your choices and how to delete it all</a></li>
+      <li><a href="#kids">Children</a></li>
+      <li><a href="#changes">Changes to this policy</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+  </nav>
+</div></header>
+
+<main class="wrap">
+
+<section id="short">
+  <h2>The short version</h2>
+  <ul>
+    <li>MyNotch has <b>no account</b>, <b>no analytics</b>, <b>no crash reporting</b> and <b>no update checker</b>. It does not send anything to the people who made it.</li>
+    <li>It sends data over the internet <b>only when you use a feature that needs it</b>, and only to the service that feature uses: weather, an AI service you chose, or Google if you sign in.</li>
+    <li>Passwords and keys are stored in <b>Windows Credential Manager</b>, not in a file.</li>
+    <li>MyNotch keeps a <b>14-day screen-time record</b> (which app was in front, per hour) on your PC only. It is never sent anywhere.</li>
+    <li>If you never add an AI key and never sign in to Google, the only thing MyNotch sends is the <b>weather city</b>, which is “New Delhi” until you change it. Turn the weather off and it sends nothing at all.</li>
+  </ul>
+</section>
+
+<section id="who">
+  <h2>Who we are</h2>
+  <p>MyNotch is made by Rajat Sharma. In this policy, “we” means Rajat Sharma. You can reach me at the address in the <a href="#contact">Contact</a> section.</p>
+  <p>MyNotch is an <b>early build</b>. It is free to use, and we do not sell it or show ads in it.</p>
+</section>
+
+<section id="local">
+  <h2>What stays on your PC</h2>
+  <p>These things are kept on your PC and are never sent to us or to anyone else by MyNotch:</p>
+  <ul>
+    <li><b>Your settings</b>, such as theme, size, bar items, tiles and app buttons. They are saved in <code>%LocalAppData%\MyNotch\settings.json</code>.</li>
+    <li><b>Clipboard history and the file shelf.</b> The history is kept in memory while MyNotch runs, up to the number of items you choose (10 by default). It is not written to disk.</li>
+    <li><b>Camera and microphone status, your music level, your open windows and your battery.</b> MyNotch reads these from Windows to show its dots, meeting buttons, buddies and window list. It does not record sound, video or screens.</li>
+    <li><b>Screen time.</b> While MyNotch runs, it counts which app is in front each second, when you are not idle, per hour and per app. It keeps the last <b>14 days</b> in <code>%LocalAppData%\MyNotch\screentime.json</code> and shows them in the Screen time widget. It stores app names and seconds only, not window titles, documents or anything you type. It stays on your PC. You can turn the widget off, and you can delete the file at any time.</li>
+    <li><b>Hidden windows list.</b> If you use the window stash, MyNotch saves the internal IDs of windows it has hidden, in <code>hidden-windows.txt</code>, so it can bring them back after a crash. It does not save their titles or content.</li>
+    <li><b>App icons.</b> Icons for your app buttons are saved in <code>%LocalAppData%\MyNotch\icons</code> so they load quickly.</li>
+    <li><b>AI keys and Google sign-in.</b> These go in <b>Windows Credential Manager</b>, under entries that start with “MyNotch”. They are not in <code>settings.json</code>.</li>
+    <li><b>A log file.</b> MyNotch writes a line to <code>%LocalAppData%\MyNotch\crash.log</code> each time it starts, and the error details if it crashes. It is not uploaded. Look at it before you send it to anyone, because error details can include file paths.</li>
+    <li><b>Screenshots</b> you take with the Screenshot tile are saved in your Pictures folder and copied to the clipboard.</li>
+  </ul>
+</section>
+
+<section id="sent">
+  <h2>What is sent, and to whom</h2>
+  <p>MyNotch talks to the internet only for the features below. Each row says what is sent and who receives it. These services have their own privacy policies, which apply to what they receive.</p>
+  <div class="tbl" role="table" aria-label="Services MyNotch can contact">
+    <div class="h" role="row"><span role="columnheader">Feature</span><span role="columnheader">What is sent</span><span role="columnheader">Who receives it</span></div>
+    <div role="row"><b role="cell">Weather</b><span role="cell">The city name you typed, then that city’s coordinates, and your temperature unit</span><span role="cell">Open-Meteo (geocoding-api.open-meteo.com and api.open-meteo.com)</span></div>
+    <div role="row"><b role="cell">AI chat</b><span role="cell">The messages you type, the chat so far, and your own API key</span><span role="cell">The service you chose: OpenAI, Anthropic, Google (Gemini), Perplexity, Mistral, Groq, DeepSeek, OpenRouter, Together or xAI. A custom address you add receives it too. Ollama runs on your own PC at <code>localhost</code> and sends nothing outside it</span></div>
+    <div role="row"><b role="cell">Google sign-in (optional)</b><span role="cell">Your sign-in request, then requests for unread mail and today’s events</span><span role="cell">Google (accounts.google.com, gmail.googleapis.com and Google Calendar)</span></div>
+    <div role="row"><b role="cell">App icons</b><span role="cell">The website address of a link you added, to fetch its logo</span><span role="cell">Google’s favicon service (google.com/s2/favicons), and if that has no icon, the website itself</span></div>
+    <div role="row"><b role="cell">YouTube Music mini player</b><span role="cell">Whatever a normal web page sends, including your cookies if you sign in there</span><span role="cell">YouTube Music (Google)</span></div>
+    <div role="row"><b role="cell">Lyrics (off by default)</b><span role="cell">Song title and artist</span><span role="cell">LRCLIB (lrclib.net). This feature is switched off in this version, so nothing is sent unless you switch it on</span></div>
+    <div role="row"><b role="cell">Opening links</b><span role="cell">Nothing from MyNotch. It opens your own browser at the address</span><span role="cell">The site you open, for example Gmail, Google Calendar or Drive</span></div>
+  </div>
+  <p>MyNotch does not add tracking IDs to any of these requests.</p>
+</section>
+
+<section id="google">
+  <h2>Google sign-in</h2>
+  <p>Signing in to Google is <b>optional</b>. If you do, MyNotch asks Google for <b>read-only</b> access to:</p>
+  <ul>
+    <li><b>Gmail</b> (<code>gmail.readonly</code>): to show how many unread emails you have and who they are from.</li>
+    <li><b>Google Calendar</b> (<code>calendar.readonly</code>): to show today’s events.</li>
+    <li><b>Your email address</b>: to show which account is connected.</li>
+  </ul>
+  <p>MyNotch cannot send, delete or change any email or event. What it reads is shown on your screen and is not saved to disk or sent anywhere else. Your sign-in token is stored in Windows Credential Manager.</p>
+  <p>MyNotch uses <b>your own</b> Google client ID and secret, which you create in your Google Cloud account, so the sign-in is between you and Google. To disconnect, choose <b>Sign out</b> on the AI page. MyNotch then asks Google to revoke the token and removes it from your PC. You can also remove access any time at <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>.</p>
+  <div class="note"><b>Google API Services:</b> MyNotch’s use of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</div>
+</section>
+
+<section id="ai">
+  <h2>AI chat</h2>
+  <p>When you ask an AI a question from MyNotch, <b>what you type and the chat so far are sent to the AI service you picked</b>, together with your own API key. We do not receive it, and we have no way to see it.</p>
+  <ul>
+    <li>What that service does with your messages is covered by <b>its</b> privacy policy and terms. Some services keep messages, and some may use them to improve their models, depending on your plan.</li>
+    <li>You pay that service directly for API use. This is separate from a ChatGPT Plus or Claude Pro subscription.</li>
+    <li>For AWS Quick and Copilot, which have no chat connection for other apps, MyNotch copies your question to the clipboard and opens the app. It sends nothing itself.</li>
+    <li>Do not put anything into an AI chat that you would not be comfortable sending to that service.</li>
+  </ul>
+</section>
+
+<section id="none">
+  <h2>What MyNotch never does</h2>
+  <ul>
+    <li>It does not collect, sell or share your personal information, because it does not collect any.</li>
+    <li>It does not record your screen, camera, microphone or keystrokes.</li>
+    <li>It does not send your clipboard history, your screen time or your window list anywhere.</li>
+    <li>It does not run ads or include advertising or tracking code.</li>
+    <li>It does not require an account or an email address.</li>
+    <li>It does not update itself or check for updates in the background.</li>
+  </ul>
+  <p>The installer is currently <b>not code-signed</b>, so Windows may show a “Windows protected your PC” box the first time. That is a warning about the publisher not being known to Windows, not about your data.</p>
+</section>
+
+<section id="control">
+  <h2>Your choices and how to delete it all</h2>
+  <ul>
+    <li><b>Turn features off.</b> Weather, meeting controls, privacy dots, widgets and more have their own switches in Settings.</li>
+    <li><b>Disconnect AI services.</b> On the AI page, remove a service to delete its key from Credential Manager.</li>
+    <li><b>Sign out of Google</b> from the AI page.</li>
+    <li><b>Uninstall.</b> Go to Settings → Apps → Installed apps → MyNotch → Uninstall.</li>
+    <li><b>Remove everything that is left.</b> After uninstalling, delete the folder <code>%LocalAppData%\MyNotch</code>. It holds <code>settings.json</code>, <code>screentime.json</code>, <code>hidden-windows.txt</code>, <code>crash.log</code> and the <code>icons</code> folder. Then, in Windows Credential Manager, delete any entries that start with “MyNotch”.</li>
+  </ul>
+  <p>Because we hold none of your data, there is nothing for us to delete on our side. If you want to ask a question or make a request anyway, write to us at the address below.</p>
+</section>
+
+<section id="kids">
+  <h2>Children</h2>
+  <p>MyNotch is not made for children under 13 and does not knowingly collect any information from anyone. The AI services you connect have their own age rules.</p>
+</section>
+
+<section id="changes">
+  <h2>Changes to this policy</h2>
+  <p>If MyNotch starts doing something new with data, we will update this page before it ships and change the date at the top. Please check it when you update.</p>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Questions about this policy or your data:</p>
+  <p><a href="mailto:rjvksharma762@gmail.com">rjvksharma762@gmail.com</a></p>
+  <p>Publisher: Rajat Sharma · Jammu and Kashmir, India</p>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <span>MyNotch · a notch for Windows</span>
+  <span><a href="index.html">Back to the site</a></span>
+</div></footer>
+
+
+</body></html>

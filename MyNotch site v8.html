@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><style id="qw-theme">:root {
+  --color-bg: #121218 !important;
+  --color-text: #e4e4ed !important;
+  --chat-column-base: 720px !important;
+  --chat-column-max: 720px !important;
+  --color-navbar-bg: #1a1a24 !important;
+  --color-navbar-fg: #e4e4ed !important;
+  --color-navbar-divider: #ffffff1f !important;
+  --color-leftnav-bg: #1a1a24 !important;
+  --color-bg-chat-view: #121218 !important;
+  --color-bg-secondary: #1a1a24 !important;
+  --color-bg-tertiary: #1e1e2a !important;
+  --color-bg-hover: #2a2a38 !important;
+  --color-surface: #1e1e2a !important;
+  --color-surface-hover: #2a2a38 !important;
+  --color-surface-active: #353546 !important;
+  --color-border: #ffffff1f !important;
+  --color-border-light: #ffffff0f !important;
+  --color-border-strong: #3a3a4e !important;
+  --background-toggle-off-default: #fff0 !important;
+  --color-primary: #8575ff !important;
+  --color-primary-dark: #4200db !important;
+  --color-primary-light: #8575ff !important;
+  --color-primary-bg: color-mix(in srgb, #8575ff 15%, transparent) !important;
+  --color-primary-hover-border: #4200db !important;
+  --color-nav-icon-active: #8575ff !important;
+  --color-nav-hover-border: #8575ff !important;
+  --color-primary-alpha-3: color-mix(in srgb, #8575ff 3%, transparent) !important;
+  --color-primary-alpha-5: color-mix(in srgb, #8575ff 5%, transparent) !important;
+  --color-primary-alpha-8: color-mix(in srgb, #8575ff 8%, transparent) !important;
+  --color-primary-alpha-12: color-mix(in srgb, #8575ff 12%, transparent) !important;
+  --color-primary-alpha-15: color-mix(in srgb, #8575ff 15%, transparent) !important;
+  --color-primary-alpha-20: color-mix(in srgb, #8575ff 20%, transparent) !important;
+  --color-primary-alpha-25: color-mix(in srgb, #8575ff 25%, transparent) !important;
+  --color-primary-alpha-30: color-mix(in srgb, #8575ff 30%, transparent) !important;
+  --color-primary-alpha-40: color-mix(in srgb, #8575ff 40%, transparent) !important;
+  --color-primary-alpha-50: color-mix(in srgb, #8575ff 50%, transparent) !important;
+  --color-primary-alpha-60: color-mix(in srgb, #8575ff 60%, transparent) !important;
+  --color-primary-subtle: color-mix(in srgb, #8575ff 25%, transparent) !important;
+  --color-primary-border: color-mix(in srgb, #8575ff 50%, transparent) !important;
+  --color-focus-ring: #8575ff !important;
+  --color-sidebar-hover: color-mix(in srgb, #8575ff 15%, transparent) !important;
+  --color-sidebar-hover-solid: color-mix(in srgb, #8575ff 12%, #121218) !important;
+  --block-selection-outline-offset: 2px !important;
+  --color-accent: #8575ff !important;
+  --color-accent-foreground: #8575ff !important;
+  --color-accent-dark: #4200db !important;
+  --color-accent-light: color-mix(in srgb, #8575ff 15%, transparent) !important;
+  --color-accent-inverse: #fff !important;
+  --color-link: #8575ff !important;
+  --color-brand-ai-gradient-start: #6842ff !important;
+  --color-brand-ai-gradient-mid: #d600ba !important;
+  --color-brand-ai-gradient-end: #ff4b14 !important;
+  --color-brand-kiro: #9147ff !important;
+  --color-primary-gradient-end: color-mix(in srgb, #8575ff 35%, transparent) !important;
+  --color-primary-bg-solid: #1a1530 !important;
+  --color-user-bubble: #333843 !important;
+  --color-user-bubble-text: #e4e4ed !important;
+  --color-text-secondary: #a0a0b4 !important;
+  --color-text-tertiary: #8a8a9a !important;
+  --color-text-muted: #8a8a9a !important;
+  --color-text-on-primary: #fff !important;
+  --color-success: #4ade80 !important;
+  --color-success-dark: #00802f !important;
+  --color-success-light: #d9ffd6 !important;
+  --color-success-hover: #005c26 !important;
+  --color-success-bg: #1c2c22 !important;
+  --color-success-border: #0e3d1c !important;
+  --color-success-foreground: #4ade80 !important;
+  --color-success-dark-foreground: #00802f !important;
+  --color-success-text: #4ade80 !important;
+  --color-error: #ff6b6b !important;
+  --color-error-dark: #db0000 !important;
+  --color-error-light: #ffe0e0 !important;
+  --color-error-hover: #3b1a24 !important;
+  --color-error-bg: #3b1a24 !important;
+  --color-error-border: #5e1a24 !important;
+  --color-error-active-border: #db0000 !important;
+  --color-error-foreground: #ff6b6b !important;
+  --color-error-dark-foreground: #db0000 !important;
+  --color-error-inverse: #fff !important;
+  --color-error-text: #ff6b6b !important;
+  --color-warning: #fbbf24 !important;
+  --color-warning-dark: #573a00 !important;
+  --color-warning-light: #fffbbd !important;
+  --color-warning-hover: #db9200 !important;
+  --color-warning-bg: #3d3520 !important;
+  --color-warning-border: #5e4a1a !important;
+  --color-warning-foreground: #fbbf24 !important;
+  --color-warning-dark-foreground: #573a00 !important;
+  --color-warning-inverse: #573a00 !important;
+  --color-surface-warning: #fffbbd !important;
+  --color-text-warning: #573a00 !important;
+  --color-info: #60a5fa !important;
+  --color-info-dark: #006ce0 !important;
+  --color-info-light: #d1f1ff !important;
+  --color-info-hover: #003b8f !important;
+  --color-info-bg: #1a2a42 !important;
+  --color-info-border: #0f3d6e !important;
+  --color-info-foreground: #60a5fa !important;
+  --color-info-dark-foreground: #002a66 !important;
+  --color-info-inverse: #fff !important;
+  --color-overlay: #000000b3 !important;
+  --color-shadow: #0000004d !important;
+  --color-hover: #ffffff0d !important;
+  --color-tooltip-bg: #1e1e2af2 !important;
+  --color-tooltip-text: #e4e4ed !important;
+  --color-voice-purple: #8575ff !important;
+  --color-voice-purple-dark: #4200db !important;
+  --color-voice-purple-light: #8575ff !important;
+  --color-voice-red: #ff6b6b !important;
+  --color-voice-red-dark: #db0000 !important;
+  --color-voice-amber: #fbbf24 !important;
+  --color-voice-purple-glow: #8575ff66 !important;
+  --color-voice-red-glow: #db000066 !important;
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace !important;
+  --text-2xs: .5625rem !important;
+  --text-xs: .625rem !important;
+  --text-sm: .6875rem !important;
+  --text-base: .75rem !important;
+  --text-md: .8125rem !important;
+  --text-lg: .875rem !important;
+  --text-xl: 1rem !important;
+  --text-2xl: 1.125rem !important;
+  --text-3xl: 1.25rem !important;
+  --text-4xl: 1.5rem !important;
+  --text-5xl: 2rem !important;
+  --spacing-1: calc(.25rem * 1) !important;
+  --spacing-1-5: calc(.25rem * 1.5) !important;
+  --spacing-2: calc(.25rem * 2) !important;
+  --spacing-3: calc(.25rem * 3) !important;
+  --spacing-4: calc(.25rem * 4) !important;
+  --spacing-5: calc(.25rem * 5) !important;
+  --spacing-6: calc(.25rem * 6) !important;
+  --spacing-7: calc(.25rem * 7) !important;
+  --spacing-8: calc(.25rem * 8) !important;
+  --spacing-9: calc(.25rem * 9) !important;
+  --spacing-10: calc(.25rem * 10) !important;
+  --border-radius-rounded-lg: 8px !important;
+  --radius-sm: 6px !important;
+  --radius-md: 10px !important;
+  --radius-card: 12px !important;
+  --radius-lg: 16px !important;
+  --radius-pill: 8px !important;
+  --shadow-sm: 0 1px 2px #0003 !important;
+  --shadow-md: 0 4px 12px #0000004d !important;
+  --shadow-lg: 0 4px 16px 4px #0006, 0 2px 6px 1px #0006 !important;
+  --color-success-bg-solid: #1a3d28 !important;
+  --color-error-bg-solid: #4a2028 !important;
+  --color-error-border-solid: #5e1a24 !important;
+  --color-warning-bg-solid: #4a3a1e !important;
+  --color-warning-text: #fbbf24 !important;
+  --color-info-bg-solid: #1a3050 !important;
+  --color-info-bg-solid-alt: #222240 !important;
+  --color-info-text: #60a5fa !important;
+  --color-info-text-alt: #818cf8 !important;
+  --color-emerald: #34d399 !important;
+  --color-teal: #5eead4 !important;
+  --color-code-bg: #1e1e2a !important;
+  --color-code-header-bg: #252535 !important;
+  --color-code-text: #e4e4ed !important;
+  --color-code-border: #2e2e3e !important;
+  --color-code-muted: #6e6e82 !important;
+  --color-inline-code-bg: #1e1e2a !important;
+  --color-inline-code-text: #e4e4ed !important;
+  --color-inline-code-border: #2e2e3e !important;
+  --color-scrollbar-thumb: #3a3a4e !important;
+  --color-scrollbar-track: transparent !important;
+  --qs-data-cat-01: #6366f1 !important;
+  --qs-data-cat-02: #f59e0b !important;
+  --qs-data-cat-03: #06b6d4 !important;
+  --qs-data-cat-04: #a78bfa !important;
+  --qs-data-cat-05: #22c55e !important;
+  --qs-data-cat-06: #0284c7 !important;
+  --qs-data-cat-07: #e879f9 !important;
+  --qs-data-cat-08: #a3e635 !important;
+  --qs-data-cat-09: #60a5fa !important;
+  --qs-data-cat-10: #f9a8d4 !important;
+  --qs-data-cat-11: #f97316 !important;
+  --qs-data-cat-12: #5eead4 !important;
+  --qs-data-cat-other: #a3a3a3 !important;
+  --qs-content: #06080b !important;
+  --qs-main: #131920 !important;
+  --qs-primary-foreground: #f9f9fb !important;
+  --qs-secondary-foreground: #b4b4bb !important;
+  --qs-tertiary-foreground: #8a8a9a !important;
+  --qs-placeholder-foreground: #b4b4bb !important;
+  --qs-divider: #333843 !important;
+  --qs-default-border: #8c8c94 !important;
+  --qs-neutral-soft: #656871 !important;
+  --qs-neutral-gray-50: #1e1e2a !important;
+  --qs-tertiary-background: #1e1e2a !important;
+  --qs-action-hover: #1b232d !important;
+  --qs-primary-default: #8575ff !important;
+  --qs-primary-dark: #d2ccff !important;
+  --qs-primary-medium: #b2a8ff !important;
+  --qs-primary-light: #1b0051 !important;
+  --qs-primary-inverse: #06080b !important;
+  --qs-success-default: #2bb534 !important;
+  --qs-success-dark: #aeffa8 !important;
+  --qs-success-light: #001708 !important;
+  --qs-error-default: #ff7a7a !important;
+  --qs-error-dark: #ffe0e0 !important;
+  --qs-warning-default: #ffe347 !important;
+  --qs-warning-dark: #fffbbd !important;
+  --qs-warning-light: #271a00 !important;
+  --qs-info-default: #42b4ff !important;
+  --qs-info-dark: #b8e7ff !important;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --safe-top: 0px !important;
+  --safe-bottom: 0px !important;
+  --safe-left: 0px !important;
+  --safe-right: 0px !important;
+  --qs-action-active: #1b0051 !important;
+  --qs-action-active-hover: #35009e !important;
+  --qs-action-disabled: #1b232d !important;
+  --qs-active-border: #8575ff !important;
+  --qs-application-navbar: #8575ff !important;
+  --qs-application-navbar-dark: #d2ccff !important;
+  --qs-application-navbar-foreground: #06080b !important;
+  --qs-application-navbar-light: #1b0051 !important;
+  --qs-automation-dark: #ffccf8 !important;
+  --qs-automation-default: #ff57e9 !important;
+  --qs-automation-light: #1a0015 !important;
+  --qs-automation-medium: #d600ba !important;
+  --qs-automation-soft: #660052 !important;
+  --qs-avatar-blue-bg: #000e23 !important;
+  --qs-avatar-blue-fg: #b8e7ff !important;
+  --qs-avatar-fuchsia-bg: #19001d !important;
+  --qs-avatar-fuchsia-fg: #f8c7ff !important;
+  --qs-avatar-green-bg: #001708 !important;
+  --qs-avatar-green-fg: #aeffa8 !important;
+  --qs-avatar-neutral-bg: #333843 !important;
+  --qs-avatar-neutral-fg: #f9f9fb !important;
+  --qs-avatar-orange-bg: #2b0a00 !important;
+  --qs-avatar-orange-fg: #ffc0ad !important;
+  --qs-avatar-pink-bg: #1a0015 !important;
+  --qs-avatar-pink-fg: #ffccf8 !important;
+  --qs-avatar-primary-bg: #1b0051 !important;
+  --qs-avatar-primary-fg: #d2ccff !important;
+  --qs-avatar-red-bg: #370000 !important;
+  --qs-avatar-red-fg: #ffe0e0 !important;
+  --qs-avatar-violet-bg: #180030 !important;
+  --qs-avatar-violet-fg: #e8d1ff !important;
+  --qs-avatar-yellow-bg: #271a00 !important;
+  --qs-avatar-yellow-fg: #fffbbd !important;
+  --qs-blue-100: #e2ebff !important;
+  --qs-blue-1000: #060d27 !important;
+  --qs-blue-200: #c2d5ff !important;
+  --qs-blue-300: #9fbdff !important;
+  --qs-blue-400: #7ea0fc !important;
+  --qs-blue-50: #fafbff !important;
+  --qs-blue-500: #517df6 !important;
+  --qs-blue-600: #2d5fe8 !important;
+  --qs-blue-700: #1d3cb9 !important;
+  --qs-blue-800: #162c85 !important;
+  --qs-blue-900: #102165 !important;
+  --qs-blue-950: #0b1746 !important;
+  --qs-brand: #06080b !important;
+  --qs-brand-foreground: #f9f9fb !important;
+  --qs-brand-navbar: #f9f9fb !important;
+  --qs-brand-navbar-dark: #fff !important;
+  --qs-brand-navbar-foreground: #06080b !important;
+  --qs-brand-navbar-light: #333843 !important;
+  --qs-coachmark: #42b4ff !important;
+  --qs-connection-dark: #ffc0ad !important;
+  --qs-connection-default: #ff6a3d !important;
+  --qs-connection-light: #2b0a00 !important;
+  --qs-connection-soft: #661800 !important;
+  --qs-content-inverse: #dedee3 !important;
+  --qs-content-inverse-active: #f9f9fb !important;
+  --qs-contrast-foreground: #f9f9fb !important;
+  --qs-control-selected-bg: #8575ff !important;
+  --qs-control-selected-hover-bg: #d2ccff !important;
+  --qs-darkpurple1-100: #eee1ef !important;
+  --qs-darkpurple1-1000: #130b14 !important;
+  --qs-darkpurple1-200: #dcc0dd !important;
+  --qs-darkpurple1-300: #c99ecc !important;
+  --qs-darkpurple1-400: #b57ab8 !important;
+  --qs-darkpurple1-50: #f8f2f8 !important;
+  --qs-darkpurple1-500: #97529b !important;
+  --qs-darkpurple1-600: #754078 !important;
+  --qs-darkpurple1-700: #542e57 !important;
+  --qs-darkpurple1-800: #472749 !important;
+  --qs-darkpurple1-900: #341c35 !important;
+  --qs-darkpurple1-950: #241325 !important;
+  --qs-darkpurple2-100: #f1e3fc !important;
+  --qs-darkpurple2-1000: #1b042f !important;
+  --qs-darkpurple2-200: #e7d0fb !important;
+  --qs-darkpurple2-300: #d6b0f8 !important;
+  --qs-darkpurple2-400: #be81f3 !important;
+  --qs-darkpurple2-50: #f8f1fe !important;
+  --qs-darkpurple2-500: #a652ef !important;
+  --qs-darkpurple2-600: #8e24eb !important;
+  --qs-darkpurple2-700: #7413c9 !important;
+  --qs-darkpurple2-800: #580e98 !important;
+  --qs-darkpurple2-900: #36095d !important;
+  --qs-darkpurple2-950: #260642 !important;
+  --qs-data-categorical-01: #6366f1 !important;
+  --qs-data-categorical-02: #f59e0b !important;
+  --qs-data-categorical-03: #06b6d4 !important;
+  --qs-data-categorical-04: #a78bfa !important;
+  --qs-data-categorical-05: #22c55e !important;
+  --qs-data-categorical-06: #0284c7 !important;
+  --qs-data-categorical-07: #e879f9 !important;
+  --qs-data-categorical-08: #a3e635 !important;
+  --qs-data-categorical-09: #60a5fa !important;
+  --qs-data-categorical-10: #f9a8d4 !important;
+  --qs-data-categorical-11: #f97316 !important;
+  --qs-data-categorical-12: #5eead4 !important;
+  --qs-data-categorical-other: #a3a3a3 !important;
+  --qs-data-divergent-negative: #fb923c !important;
+  --qs-data-divergent-positive: #818cf8 !important;
+  --qs-data-divergent-red-green-negative: #f87171 !important;
+  --qs-data-divergent-red-green-positive: #4ade80 !important;
+  --qs-data-missing: #404040 !important;
+  --qs-data-sentiment-neutral: #a3a3a3 !important;
+  --qs-data-sentiment-warning: #ffe347 !important;
+  --qs-data-sequential-duochromatic-high: #6366f1 !important;
+  --qs-data-sequential-duochromatic-low: #ddd6fe !important;
+  --qs-data-sequential-monochromatic-high: #818cf8 !important;
+  --qs-default-badge: #656871 !important;
+  --qs-default-badge-dot: #b4b4bb !important;
+  --qs-dimension: #8575ff !important;
+  --qs-dimension-experimental: #8575ff !important;
+  --qs-dimension-experimental-foreground: #8575ff !important;
+  --qs-dimension-foreground: #06080b !important;
+  --qs-disabled: #8c8c94 !important;
+  --qs-disabled-border: #333843 !important;
+  --qs-disabled-foreground: #656871 !important;
+  --qs-divider-light: #1b232d !important;
+  --qs-error-active-border: #ff7a7a !important;
+  --qs-error-border: #370000 !important;
+  --qs-error-foreground: #ff7a7a !important;
+  --qs-error-inverse: #06080b !important;
+  --qs-error-light: #370000 !important;
+  --qs-error-medium: #ff9e9e !important;
+  --qs-error-soft: #700000 !important;
+  --qs-focus-offset: 1px !important;
+  --qs-font-base-letter-spacing: .15px !important;
+  --qs-font-display: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-family: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-gradient-automation-light-stop: #1a0015 !important;
+  --qs-gradient-automation-medium-stop: #d600ba !important;
+  --qs-gradient-automation-stop: #ff57e9 !important;
+  --qs-gradient-connection-light-stop: #2b0a00 !important;
+  --qs-gradient-connection-stop: #ff6a3d !important;
+  --qs-gradient-insight-light-stop: #19001d !important;
+  --qs-gradient-insight-stop: #ec70ff !important;
+  --qs-gradient-visualization-light-stop: #180030 !important;
+  --qs-gradient-visualization-stop: #bf80ff !important;
+  --qs-green-100: #ccffd8 !important;
+  --qs-green-1000: #001409 !important;
+  --qs-green-200: #a9efba !important;
+  --qs-green-300: #84d39a !important;
+  --qs-green-400: #71c68c !important;
+  --qs-green-50: #f0fff3 !important;
+  --qs-green-500: #5bbe7a !important;
+  --qs-green-600: #3c955a !important;
+  --qs-green-700: #227340 !important;
+  --qs-green-800: #00441f !important;
+  --qs-green-900: #003317 !important;
+  --qs-green-950: #002410 !important;
+  --qs-grid-gap: 16px !important;
+  --qs-grid-gap-xl: 24px !important;
+  --qs-hero-banner-button-hover: color-mix(in srgb, #06080b, transparent 60%) !important;
+  --qs-hover-border: #dedee3 !important;
+  --qs-info-inverse: #06080b !important;
+  --qs-info-light: #000e23 !important;
+  --qs-info-medium: #75cfff !important;
+  --qs-info-soft: #002a66 !important;
+  --qs-insight-dark: #f8c7ff !important;
+  --qs-insight-default: #ec70ff !important;
+  --qs-insight-light: #19001d !important;
+  --qs-insight-soft: #590066 !important;
+  --qs-main-foreground: #f9f9fb !important;
+  --qs-main-secondary-foreground: #b4b4bb !important;
+  --qs-measure: #2bb534 !important;
+  --qs-measure-experimental: #ffe347 !important;
+  --qs-measure-experimental-foreground: #ffe347 !important;
+  --qs-measure-foreground: #06080b !important;
+  --qs-neutral-0: #fff !important;
+  --qs-neutral-100: #f5f3ef !important;
+  --qs-neutral-1000: #0b0a0a !important;
+  --qs-neutral-200: #ece9e4 !important;
+  --qs-neutral-300: #e2dfda !important;
+  --qs-neutral-400: #cdc9c1 !important;
+  --qs-neutral-50: #faf9f7 !important;
+  --qs-neutral-500: #adaaa3 !important;
+  --qs-neutral-600: #94918b !important;
+  --qs-neutral-700: #7d7a73 !important;
+  --qs-neutral-800: #5e5b56 !important;
+  --qs-neutral-900: #302f2c !important;
+  --qs-neutral-950: #151310 !important;
+  --qs-neutral-black: #fff !important;
+  --qs-neutral-dark: #dedee3 !important;
+  --qs-neutral-deep: #b4b4bb !important;
+  --qs-neutral-default: #333843 !important;
+  --qs-neutral-light: #1b232d !important;
+  --qs-neutral-lightest: #131920 !important;
+  --qs-neutral-medium: #8c8c94 !important;
+  --qs-neutral-strong: #f9f9fb !important;
+  --qs-neutral-white: #06080b !important;
+  --qs-overlay: color-mix(in srgb, #131920, transparent 50%) !important;
+  --qs-popover-border: #1b232d !important;
+  --qs-primary-inverse-foreground: #06080b !important;
+  --qs-primary-soft: #35009e !important;
+  --qs-progress-active: #8575ff !important;
+  --qs-red-100: #ffe4e1 !important;
+  --qs-red-1000: #240004 !important;
+  --qs-red-200: #ffc7c2 !important;
+  --qs-red-300: #ffa099 !important;
+  --qs-red-400: #eb6560 !important;
+  --qs-red-50: #fff6f5 !important;
+  --qs-red-500: #c33c38 !important;
+  --qs-red-600: #aa2b2b !important;
+  --qs-red-700: #8a0f0f !important;
+  --qs-red-800: #6e000d !important;
+  --qs-red-900: #57000a !important;
+  --qs-red-950: #3d0007 !important;
+  --qs-secondary: #333843 !important;
+  --qs-secondary-dark: #656871 !important;
+  --qs-secondary-light: #1b232d !important;
+  --qs-shadow: #00000029 !important;
+  --qs-shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --qs-shadow-md: 0 0 2px 0 #00000029, 0 2px 8px 1px #00000029 !important;
+  --qs-shadow-pin-left: inset -4px 0 4px -4px #00000029 !important;
+  --qs-shadow-pin-right: inset 4px 0 4px -4px #00000029 !important;
+  --qs-shadow-sm: 0 0 2px 0 #00000029, 0 0 4px 0 #00000029 !important;
+  --qs-shadow-xl: 0 4px 8px 2px #00000029, 0 6px 20px 4px #00000029 !important;
+  --qs-spice: #ff9800 !important;
+  --qs-success-inverse: #06080b !important;
+  --qs-success-medium: #62ff57 !important;
+  --qs-success-soft: #00471e !important;
+  --qs-tag-default: #333843 !important;
+  --qs-tag-soft-border: #656871 !important;
+  --qs-toggle-tile-lg: calc(.25rem * 15) !important;
+  --qs-toggle-tile-md: calc(.25rem * 12) !important;
+  --qs-toggle-tile-sm: calc(.25rem * 8) !important;
+  --qs-transparent: transparent !important;
+  --qs-visualization-dark: #e8d1ff !important;
+  --qs-visualization-default: #bf80ff !important;
+  --qs-visualization-light: #180030 !important;
+  --qs-visualization-soft: #45008a !important;
+  --qs-warning-experimental: #ffe347 !important;
+  --qs-warning-experimental-light: #271a00 !important;
+  --qs-warning-experimental-light-foreground: #271a00 !important;
+  --qs-warning-inverse: #fffbbd !important;
+  --qs-warning-medium: #fef571 !important;
+  --qs-warning-soft: #855900 !important;
+  --qs-width-modal-lg: 1136px !important;
+  --qs-width-modal-md: 600px !important;
+  --qs-width-modal-sm: 384px !important;
+  --qs-yellow-100: #fff5cf !important;
+  --qs-yellow-1000: #1f1100 !important;
+  --qs-yellow-200: #ffe79e !important;
+  --qs-yellow-300: #fbd86f !important;
+  --qs-yellow-400: #facb3d !important;
+  --qs-yellow-50: #fffcf0 !important;
+  --qs-yellow-500: #e2ac36 !important;
+  --qs-yellow-600: #ca8d2b !important;
+  --qs-yellow-700: #9d672f !important;
+  --qs-yellow-800: #7a4c19 !important;
+  --qs-yellow-900: #522e00 !important;
+  --qs-yellow-950: #381f00 !important;
+  --qs-duration-reorder: .125s !important;
+  --qs-ease-reorder: ease-in-out !important;
+  --z-subtask-modal: 10000 !important;
+  --z-above-subtask-modal: 10001 !important;
+}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyNotch: a notch for Windows</title>
+<meta name="description" content="MyNotch is a notch for the top of your Windows screen. Music, timers, AI, apps and tiny buddies, one hover away.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&amp;family=Unbounded:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --page-bg:#0B0B0C; --page-card:#18181B; --page-card2:#222226; --page-line:#2A2A2E;
+  --page-text:#F4F4F5; --page-mute:#8E8E96; --page-acc:#3DDC97; --page-alert:#FF6B5B; --page-amber:#FF9F0A;
+  --page-sky1:#FF5E7E; --page-sky2:#FF9A4D; --page-sky3:#FFC56B;
+  --page-head:'Unbounded','Segoe UI Semibold','Segoe UI',system-ui,sans-serif;
+  --page-body:'Onest','Segoe UI',system-ui,-apple-system,sans-serif;
+  --page-mono:Consolas,'Cascadia Code',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--page-bg);color:var(--page-text);font-family:var(--page-body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--page-head);font-weight:700;line-height:1.08}
+.mute{color:var(--page-mute)}
+
+/* ---------- top bar ---------- */
+.nav{position:sticky;top:0;z-index:20;background:rgba(11,11,12,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--page-line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--page-head);font-weight:700;font-size:17px;text-decoration:none}
+.logo{width:30px;height:30px;border-radius:9px;background:var(--page-acc);color:#0B0B0C;display:grid;place-items:center;font-size:15px;font-family:var(--page-head);font-weight:700}
+.nav nav{display:flex;gap:22px;margin-left:12px}
+.nav nav a{color:var(--page-mute);text-decoration:none;font-size:15px;transition:color .2s}
+.nav nav a:hover{color:var(--page-text)}
+.nav .spacer{flex:1}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:13px 24px;font:600 16px var(--page-body);cursor:pointer;text-decoration:none;transition:transform .2s cubic-bezier(.3,1.4,.5,1),background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.main{background:var(--page-text);color:#0B0B0C}
+.btn.ghost{background:transparent;color:var(--page-text);border:1px solid var(--page-line)}
+.btn.ghost:hover{border-color:var(--page-mute)}
+.btn.small{padding:9px 18px;font-size:14px}
+:focus-visible{outline:2px solid var(--page-acc);outline-offset:3px}
+
+/* ---------- hero ---------- */
+.hero{padding:56px 0 28px;text-align:center}
+.pillhead{position:relative;display:block;margin:0 auto;max-width:1000px;padding:clamp(34px,6vw,70px) clamp(22px,5vw,64px);border-radius:999px;background:#000;border:1px solid var(--page-line);box-shadow:0 -1px 0 rgba(255,255,255,.07) inset,0 0 80px rgba(61,220,151,.08)}
+.pillhead h1{font-size:clamp(34px,7.4vw,84px);letter-spacing:-.035em}
+.pillhead h1 b{color:var(--page-acc);font-weight:700;display:block}
+.hero p.lead{max-width:640px;margin:30px auto 0;font-size:clamp(17px,2.2vw,20px);color:var(--page-mute)}
+.hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.trust{margin-top:22px;display:flex;gap:10px 22px;justify-content:center;flex-wrap:wrap;font-size:14px;color:var(--page-mute)}
+.trust span{display:inline-flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--page-acc);box-shadow:0 0 0 4px rgba(61,220,151,.15)}
+
+/* ---------- the live bar (hero object) ---------- */
+.stage{margin:46px auto 0;max-width:760px}
+.screen{border-radius:22px;background:linear-gradient(135deg,var(--page-sky1),var(--page-sky2) 55%,var(--page-sky3));padding:34px 20px 44px;position:relative;overflow:hidden}
+.screen::after{content:'';position:absolute;inset:0;background:radial-gradient(120% 80% at 80% 110%,rgba(255,255,255,.22),transparent 60%);pointer-events:none}
+.bar{position:relative;z-index:1;margin:0 auto;height:48px;border-radius:999px;background:#000;display:flex;align-items:center;gap:12px;padding:0 20px;width:min(100%,430px);transition:width .6s cubic-bezier(.2,1.25,.3,1);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.bar.wide{width:min(100%,560px)}
+.bar .slot{display:flex;align-items:center;gap:10px;width:100%;opacity:1;transition:opacity .25s}
+.bar .slot.out{opacity:0}
+.bar .logo{width:26px;height:26px;border-radius:8px;font-size:13px;flex:none}
+.bar .t{font:600 14px var(--page-mono);letter-spacing:.02em}
+.bar .grow{flex:1;min-width:0}
+.bar .name{font:600 14px var(--page-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.art{width:30px;height:30px;border-radius:8px;background:#1F5A44;flex:none}
+.bud{width:18px;height:18px;border-radius:50%;background:var(--page-acc);position:relative;flex:none}
+.bud::before,.bud::after{content:'';position:absolute;top:6px;width:3px;height:3px;border-radius:50%;background:#000}
+.bud::before{left:4px}.bud::after{right:4px}
+.eq{display:flex;gap:2px;align-items:flex-end;height:16px;flex:none}
+.eq i{width:3px;background:var(--page-acc);border-radius:2px;height:5px;animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}.eq i:nth-child(4){animation-delay:.1s}
+@keyframes eq{50%{height:15px}}
+.batt{display:flex;align-items:center;gap:6px;font:12px var(--page-mono);color:var(--page-mute);flex:none}
+.batt s{display:block;width:22px;height:11px;border:1px solid var(--page-mute);border-radius:3px;position:relative}
+.batt s::after{content:'';position:absolute;inset:1px;width:90%;background:var(--page-acc);border-radius:1px}
+.lvl{width:90px;height:5px;border-radius:3px;background:var(--page-line);position:relative;flex:none}
+.lvl::after{content:'';position:absolute;left:0;top:0;bottom:0;width:64%;background:var(--page-acc);border-radius:3px}
+.rec{width:10px;height:10px;border-radius:50%;background:var(--page-alert);animation:blink 1.2s infinite;flex:none}
+@keyframes blink{50%{opacity:.25}}
+.tline{position:absolute;left:24px;bottom:5px;height:3px;border-radius:2px;background:var(--page-amber);width:46%}
+.states{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+.states button{background:var(--page-card);color:var(--page-mute);border:1px solid var(--page-line);border-radius:999px;padding:8px 16px;font:500 14px var(--page-body);cursor:pointer;transition:all .2s}
+.states button:hover{color:var(--page-text)}
+.states button[aria-pressed=true]{background:var(--page-acc);color:#0B0B0C;border-color:var(--page-acc)}
+.caption{margin-top:14px;font-size:15px;color:var(--page-mute);min-height:1.6em;text-align:center}
+
+/* ---------- sections ---------- */
+section{padding:clamp(70px,10vw,120px) 0}
+.eyebrow{font:600 14px var(--page-body);color:var(--page-acc);margin-bottom:14px}
+.big{font-size:clamp(28px,4.6vw,52px);letter-spacing:-.025em;max-width:16ch}
+.sub{margin-top:18px;max-width:560px;color:var(--page-mute)}
+.feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);align-items:center;padding:clamp(34px,5vw,56px) 0;border-top:1px solid var(--page-line)}
+.feat.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.feat.flip .copy{order:2}
+.feat h3{font-size:clamp(24px,3.2vw,36px);letter-spacing:-.02em}
+.feat p{margin-top:14px;color:var(--page-mute)}
+.feat ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:9px}
+.feat li{display:flex;gap:10px;font-size:15.5px}
+.feat li::before{content:'';flex:none;width:7px;height:7px;border-radius:50%;background:var(--page-acc);margin-top:9px}
+.pic{border-radius:20px;padding:clamp(22px,3.5vw,38px);position:relative;overflow:hidden;min-width:0}
+.g1{background:linear-gradient(135deg,#FF5E7E,#FF9A4D)}
+.g2{background:linear-gradient(135deg,#7C5CFF,#FF6BA8)}
+.g3{background:linear-gradient(135deg,#2EC4B6,#3B82F6)}
+.g4{background:linear-gradient(135deg,#FFB24D,#FF5E7E)}
+.island{background:#000;border-radius:22px 22px 28px 28px;padding:16px;color:var(--page-text);box-shadow:0 18px 40px rgba(0,0,0,.35);font-size:13px}
+.ic{display:flex;gap:6px;align-items:center;margin-bottom:12px;color:var(--page-mute);font-size:12px}
+.ic b{background:var(--page-card2);color:var(--page-text);border-radius:999px;padding:4px 11px;font-weight:500}
+.ic b.on{background:var(--page-acc);color:#000}
+.tile{background:var(--page-card);border-radius:12px;padding:12px;min-width:0}
+.tile small{display:block;color:var(--page-mute);font-size:11px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.mt{margin-top:10px}
+
+/* music mock */
+.music{display:grid;grid-template-columns:70px 1fr 70px;gap:14px;align-items:center;padding:6px 4px}
+.mini{aspect-ratio:1;border-radius:10px;background:var(--page-card2)}
+.mini.l{transform:rotate(-6deg)}.mini.r{transform:rotate(6deg)}
+.cover{position:relative;aspect-ratio:1;width:100%;max-width:130px;margin:0 auto}
+.cover .disc{position:absolute;inset:6% -22% 6% 22%;border-radius:50%;background:radial-gradient(circle,#222 0 18%,#0e0e10 19% 60%,#1a1a1d 61%);border:1px solid var(--page-line);animation:spin 5s linear infinite}
+.cover .alb{position:absolute;inset:0;border-radius:12px;background:#1F5A44;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.seek{height:5px;border-radius:3px;background:var(--page-line);margin-top:14px;position:relative}
+.seek::after{content:'';position:absolute;left:0;top:0;bottom:0;width:40%;background:var(--page-acc);border-radius:3px}
+.ctl{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.ctl i{width:26px;height:26px;border-radius:8px;background:var(--page-card2)}
+.ctl i.p{background:var(--page-acc);border-radius:50%}
+
+/* buddies */
+.buds{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.buds div{background:rgba(0,0,0,.62);border-radius:16px;padding:18px 6px 12px;text-align:center;font-size:12.5px;color:#fff}
+.bd{width:44px;height:44px;margin:0 auto 10px;border-radius:50%;position:relative}
+.bd.cat{background:var(--page-acc);animation:hop 1.2s ease-in-out infinite}
+.bd.jel{background:#7FD1FF;border-radius:50% 50% 40% 40%;animation:bob 3s ease-in-out infinite}
+.bd.rob{background:var(--page-amber);border-radius:12px;animation:bob 2.2s ease-in-out infinite}
+.bd.pln{background:#6E8F7B;border-radius:50% 50% 12px 12px;animation:bob 4s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-8px)}}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.bd::before,.bd::after{content:'';position:absolute;top:17px;width:5px;height:5px;border-radius:50%;background:#000}
+.bd::before{left:12px}.bd::after{right:12px}
+.bd.pln::before,.bd.pln::after{height:2px;top:20px;border-radius:2px}
+
+/* theme switcher */
+.themes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chips button{border:1px solid var(--page-line);background:var(--page-card);color:var(--page-text);border-radius:999px;padding:9px 16px;font:500 14px var(--page-body);cursor:pointer;transition:all .2s}
+.chips button[aria-pressed=true]{background:var(--page-text);color:#000;border-color:var(--page-text)}
+.sample{border-radius:22px;padding:clamp(22px,4vw,40px);transition:background .5s;background:linear-gradient(135deg,var(--page-sky1),var(--page-sky2))}
+.sample .island{transition:background .45s,color .45s,border-color .45s;border:1px solid transparent}
+.sample .tile{transition:background .45s}
+.sample .acc{transition:background .45s,color .45s}
+.sizes{display:flex;gap:8px;margin-top:14px}
+.sizes button{flex:1;border:1px solid var(--page-line);background:var(--page-card);color:var(--page-mute);border-radius:12px;padding:10px 4px;font:12.5px var(--page-mono);cursor:pointer}
+.sizes button[aria-pressed=true]{color:var(--page-text);border-color:var(--page-acc)}
+.sample .wrapi{margin-inline:auto;transition:width .5s cubic-bezier(.2,1.25,.3,1);width:100%}
+
+/* more grid */
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px}
+.more div{padding:26px 0;border-top:1px solid var(--page-line)}
+.more h3{font-size:19px;letter-spacing:-.01em;font-family:var(--page-head)}
+.more p{margin-top:8px;color:var(--page-mute);font-size:15.5px}
+
+/* honest panel */
+.honest{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+.honest h3{font-size:20px;margin-bottom:14px}
+.honest li{margin:0 0 8px}
+.honest ul{padding-left:20px;color:var(--page-mute)}
+.stat{font-family:var(--page-head);font-weight:700;font-size:clamp(46px,8vw,92px);letter-spacing:-.04em;color:var(--page-acc);line-height:1}
+
+/* install */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.steps div{background:var(--page-card);border-radius:18px;padding:26px}
+.steps h3{font-size:19px;color:var(--page-acc)}
+.steps p{margin-top:10px;color:var(--page-mute);font-size:15.5px}
+code{font-family:var(--page-mono);background:var(--page-card2);padding:2px 7px;border-radius:6px;font-size:.92em;color:var(--page-text)}
+.final{text-align:center}
+.final .big{margin-inline:auto;max-width:18ch}
+.final .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+footer{border-top:1px solid var(--page-line);padding:30px 0 50px;color:var(--page-mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* reveal on scroll: only added by script, so the page reads fine without it */
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease-out,transform .6s ease-out}
+.js .rv.in{opacity:1;transform:none}
+
+@media (max-width:860px){
+  .feat,.feat.flip,.themes,.honest{grid-template-columns:minmax(0,1fr)}
+  .feat.flip .copy{order:0}
+  .more,.steps{grid-template-columns:minmax(0,1fr)}
+  .nav nav{display:none}
+  .buds{grid-template-columns:repeat(2,1fr)}
+  .pillhead{border-radius:48px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+}
+
+/* ---- live music ---- */
+.note{font-size:14px;margin-top:16px;color:var(--page-mute)}
+.music{grid-template-columns:62px 1fr 62px}
+button.mini{border:0;cursor:pointer;padding:0;background:var(--page-card2);position:relative;transition:transform .2s cubic-bezier(.3,1.4,.5,1)}
+button.mini.l:hover{transform:rotate(-6deg) scale(1.06)}button.mini.r:hover{transform:rotate(6deg) scale(1.06)}
+.mt1{position:absolute;inset:0;border-radius:10px}
+.cover.play .disc{animation:spin 4s linear infinite}
+.cover .disc{animation-play-state:paused}
+.cover.play .disc{animation-play-state:running}
+.cover .alb{transition:background .5s,transform .3s}
+.mtitle{text-align:center;margin-top:12px}
+.mtitle b{display:block;font:600 15px var(--page-body)}
+.mtitle span{font-size:12px;color:var(--page-mute)}
+.seekrow{display:flex;align-items:center;gap:10px;margin-top:12px;font:11px var(--page-mono);color:var(--page-mute)}
+.seek2{flex:1;height:6px;border-radius:3px;background:var(--page-line);position:relative;cursor:pointer}
+.seek2 i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--page-acc);border-radius:3px}
+.seek2:focus-visible{outline:2px solid var(--page-acc);outline-offset:6px}
+.ctl2{display:flex;gap:12px;justify-content:center;align-items:center;margin-top:12px;position:relative}
+.ctl2 button{width:36px;height:36px;border-radius:50%;border:0;background:var(--page-card2);color:var(--page-text);display:grid;place-items:center;cursor:pointer;transition:transform .2s cubic-bezier(.3,1.4,.5,1),background .2s}
+.ctl2 button:hover{transform:scale(1.1)}
+.ctl2 button.p{width:44px;height:44px;background:var(--page-acc);color:#000}
+.ctl2 svg{width:18px;height:18px;fill:currentColor}
+.eq2{position:absolute;right:2px;display:flex;gap:2px;align-items:flex-end;height:18px}
+.eq2 i{width:3px;height:4px;background:var(--page-acc);border-radius:2px}
+.eq2.on i{animation:eq 1s ease-in-out infinite}
+.eq2.on i:nth-child(2){animation-delay:.15s}.eq2.on i:nth-child(3){animation-delay:.3s}.eq2.on i:nth-child(4){animation-delay:.1s}.eq2.on i:nth-child(5){animation-delay:.25s}
+
+/* ---- home mock ---- */
+.homeg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px}
+.np{background:var(--page-card);border-radius:12px;padding:12px;min-width:0;text-align:center}
+.bigcover{width:100%;max-width:150px;aspect-ratio:1;margin:0 auto 8px;border-radius:12px;background:#1F5A44;position:relative;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.5)}
+.bigcover span{position:absolute;inset:0;background:radial-gradient(circle at 70% 25%,rgba(61,220,151,.55),transparent 55%)}
+.np b{display:block;font-size:13px}.np small{color:var(--page-mute);font-size:11px}
+.np .seek{margin-top:8px}
+.qt{background:var(--page-card);border-radius:12px;padding:12px;position:relative;min-width:0}
+.qth{display:flex;justify-content:space-between;margin-bottom:8px}
+.qth small{color:var(--page-mute);font-size:11px}.qth em{font-style:normal;color:var(--page-mute);font-size:11px}
+.qtg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.qtile{display:flex;align-items:center;gap:7px;background:var(--page-card2);border-radius:9px;padding:8px;font-size:11px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:pop .45s cubic-bezier(.2,1.4,.4,1) both}
+.qtile i{width:16px;height:16px;border-radius:5px;background:var(--c);flex:none}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.plus{position:absolute;right:10px;bottom:10px;width:30px;height:30px;border-radius:50%;border:0;background:var(--page-acc);color:#000;font:700 20px/1 var(--page-body);cursor:pointer;transition:transform .2s cubic-bezier(.3,1.4,.5,1)}
+.plus:hover{transform:scale(1.12) rotate(90deg)}
+
+/* ---- desktop widgets: drag me ---- */
+.desk{position:relative;height:clamp(250px,34vw,330px);border-radius:16px;background:linear-gradient(160deg,#2b2f4a,#4b3a6e 55%,#7a4a76);overflow:hidden;touch-action:none}
+.taskb{position:absolute;left:0;right:0;bottom:0;height:22px;background:rgba(0,0,0,.45)}
+.dw{position:absolute;min-width:92px;padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.6);color:#fff;cursor:grab;user-select:none;box-shadow:0 8px 20px rgba(0,0,0,.3);transition:box-shadow .2s,transform .15s}
+.dw.drag{cursor:grabbing;box-shadow:0 14px 30px rgba(0,0,0,.5);transform:scale(1.04);z-index:5}
+.dw small{display:block;font-size:10px;color:var(--page-mute)}
+.dw b{display:block;font:700 22px var(--page-mono);letter-spacing:.02em}
+.dw span{font-size:11px;color:var(--page-mute)}
+.dw.bud{background:transparent;box-shadow:none;min-width:0;padding:4px}
+.dw.bud .bd{margin:0;width:54px;height:54px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.45))}
+.dw.bud .bd::before,.dw.bud .bd::after{top:22px}.dw.bud .bd::before{left:15px}.dw.bud .bd::after{right:15px}
+
+/* ---- added: bar customiser, line mode, status buddy, speed ---- */
+.barpick{display:flex;flex-direction:column;gap:10px;width:100%}
+.barpick .bp{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;background:#0B0B0C;border-radius:999px;padding:9px 16px;min-height:40px;font-size:13px;color:#F4F4F5}
+.barpick .bp .l,.barpick .bp .r{display:flex;gap:8px;align-items:center}.barpick .bp .r{justify-content:flex-end}
+.barpick .bp .c{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-weight:600}
+.barpick .opts{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+.barpick .opts button{font:inherit;font-size:12px;padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;cursor:pointer}
+.barpick .opts button[aria-pressed="true"]{background:#3DDC97;border-color:#3DDC97;color:#0B0B0C;font-weight:600}
+.barpick .hint{text-align:center;font-size:12px;opacity:.65}
+.lm{position:relative;width:100%;height:190px;border-radius:14px;background:linear-gradient(160deg,#2c3a52,#1b2533);overflow:hidden}
+.lm .app{position:absolute;inset:34px 18px 14px;border-radius:10px;background:#f3f4f6;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.lm .app i{display:block;height:9px;border-radius:5px;background:#d1d5db;margin:14px 16px 0}
+.lm .isl{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:120px;height:5px;border-radius:3px;background:rgba(244,244,245,.65);transition:all .45s cubic-bezier(.3,1.3,.5,1);overflow:hidden;color:#F4F4F5;font-size:12px}
+.lm.open .isl{top:8px;width:78%;height:34px;border-radius:17px;background:#0B0B0C;display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+.lm .isl span{opacity:0;transition:opacity .2s .15s}.lm.open .isl span{opacity:1}
+.lm button{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font:inherit;font-size:12px;padding:5px 12px;border-radius:999px;border:0;background:#fff;color:#111;cursor:pointer;z-index:2}
+.sb{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.sb .st{display:flex;flex-direction:column;align-items:center;gap:6px;background:#0B0B0C;color:#F4F4F5;border-radius:16px;padding:12px 14px;font-size:12px;min-width:100px}
+.sb .st .dot{width:22px;height:22px;border-radius:50%;background:#3DDC97;position:relative}
+.sb .st .dot::before,.sb .st .dot::after{content:"";position:absolute;top:8px;width:4px;height:4px;border-radius:50%;background:#0B0B0C}.sb .st .dot::before{left:5px}.sb .st .dot::after{right:5px}
+.sb .st.m .dot{background:#FF5A4E;animation:sbp 1.3s ease-in-out infinite}.sb .st.t .dot{background:#FFB020}.sb .st.k .dot{animation:sbh .9s ease-in-out infinite}.sb .st.d .dot{animation:sbd .6s ease-in-out infinite}
+@keyframes sbp{50%{transform:scale(1.15)}}@keyframes sbh{40%{transform:translateY(-6px)}}@keyframes sbd{50%{transform:translateY(-4px) rotate(8deg)}}
+.spd{display:flex;gap:8px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}
+.spd button{font:inherit;font-size:12px;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;cursor:pointer}
+.spd button[aria-pressed="true"]{background:#3DDC97;border-color:#3DDC97;color:#0B0B0C;font-weight:600}
+.spdbar{height:34px;border-radius:17px;background:#0B0B0C;margin:0 auto;width:140px;transition:width var(--sp,.5s) cubic-bezier(.34,1.4,.55,1),height var(--sp,.5s) cubic-bezier(.34,1.4,.55,1)}
+.spdbar.open{width:100%;height:84px;border-radius:24px}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:40px}
+.keys div{border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px}
+.keys kbd{display:inline-block;font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:12px;background:rgba(255,255,255,.1);border-radius:6px;padding:2px 7px;margin-right:2px}
+.keys p{margin:8px 0 0;font-size:13px;opacity:.75}
+@media (prefers-reduced-motion:reduce){.lm .isl,.spdbar{transition:none}.sb .st .dot{animation:none!important}}
+
+/* ---- added: cool motion (all off under prefers-reduced-motion) ---- */
+.scrollbar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#3DDC97,#7FD1FF);z-index:100;transition:width .1s linear}
+.glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:0;left:0;top:0;opacity:.0;
+  background:radial-gradient(circle,rgba(61,220,151,.16),rgba(127,209,255,.08) 45%,transparent 70%);transform:translate(-50%,-50%);transition:opacity .4s}
+.glow.on{opacity:1}
+main,header.nav{position:relative;z-index:1}
+.nav a[aria-current="true"]{color:#3DDC97}
+.nav nav a{position:relative}.nav nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;border-radius:2px;background:#3DDC97;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav nav a:hover::after,.nav nav a[aria-current="true"]::after{transform:scaleX(1)}
+.hero h1 b{background:linear-gradient(100deg,#3DDC97,#7FD1FF,#A78BFA,#3DDC97);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:250% 0}}
+.hero .lead,.hero .cta,.hero .trust{opacity:0;transform:translateY(16px);animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards}
+.hero .lead{animation-delay:.25s}.hero .cta{animation-delay:.4s}.hero .trust{animation-delay:.55s}
+.pillhead{animation:drop .9s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-26px) scale(.9)}to{opacity:1;transform:none}}
+.stage .screen{animation:floaty 7s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-6px)}}
+.btn.main{position:relative;overflow:hidden}
+.btn.main::after{content:"";position:absolute;top:0;left:-70%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:sweep 4.5s ease-in-out infinite}
+@keyframes sweep{0%,60%{left:-70%}100%{left:130%}}
+.btn{transition:transform .2s cubic-bezier(.3,1.5,.5,1),box-shadow .2s}.btn:hover{transform:translateY(-2px) scale(1.03)}.btn:active{transform:scale(.97)}
+.feat .pic{transition:transform .5s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;will-change:transform;translate:0 var(--py,0)}
+.feat .pic:hover{box-shadow:0 22px 50px rgba(0,0,0,.35)}
+.feat .copy li{opacity:0;transform:translateX(-12px);transition:opacity .5s ease-out,transform .5s ease-out}
+.feat.in .copy li{opacity:1;transform:none}
+.feat.in .copy li:nth-child(1){transition-delay:.15s}.feat.in .copy li:nth-child(2){transition-delay:.3s}.feat.in .copy li:nth-child(3){transition-delay:.45s}
+.feat.flip .copy li{transform:translateX(12px)}.feat.flip.in .copy li{transform:none}
+.feat .copy h3{background:linear-gradient(90deg,currentColor 0 100%) 0 100%/0 2px no-repeat;transition:background-size .8s .2s;padding-bottom:4px}
+.feat.in .copy h3{background-size:60px 2px}
+.more>div{transition:transform .25s cubic-bezier(.3,1.4,.5,1),background .25s,border-color .25s}
+.more>div:hover{transform:translateY(-4px)}
+.keys div{transition:transform .25s cubic-bezier(.3,1.4,.5,1),border-color .25s}.keys div:hover{transform:translateY(-3px);border-color:#3DDC97}
+.keys kbd{transition:transform .15s}.keys div:hover kbd{animation:keyp .5s ease-out}
+@keyframes keyp{40%{transform:translateY(2px) scale(.92)}}
+.stat{background:linear-gradient(100deg,#3DDC97,#7FD1FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chips button,.sizes button{transition:transform .2s cubic-bezier(.3,1.5,.5,1)}.chips button:active,.sizes button:active{transform:scale(.92)}
+.barpick .opts button,.spd button{transition:transform .2s cubic-bezier(.3,1.5,.5,1),background .2s}.barpick .opts button:active,.spd button:active{transform:scale(.9)}
+.barpick .bp span span{animation:pop .35s cubic-bezier(.3,1.6,.5,1) both}
+.final .big{background:linear-gradient(100deg,currentColor 30%,#3DDC97 50%,currentColor 70%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;animation:shine2 6s ease-in-out infinite}
+@keyframes shine2{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){
+ .scrollbar,.glow{display:none}
+ .hero h1 b,.stage .screen,.btn.main::after,.final .big,.pillhead{animation:none!important}
+ .hero .lead,.hero .cta,.hero .trust{opacity:1;transform:none;animation:none}
+ .feat .copy li{opacity:1;transform:none;transition:none}.feat .copy h3{transition:none;background-size:60px 2px}
+ .btn:hover,.more>div:hover,.keys div:hover{transform:none}
+}
+
+/* ---- privacy ---- */
+.pv-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,5vw,56px);margin-top:44px}
+.pv{background:var(--page-card);border:1px solid var(--page-line);border-radius:18px;padding:clamp(22px,3vw,32px);min-width:0}
+.pv h3{font-size:19px;letter-spacing:-.01em;margin-bottom:16px}
+.pv ul{margin:0;padding:0;list-style:none;display:grid;gap:11px}
+.pv li{display:flex;gap:10px;color:var(--page-mute);font-size:15.5px}
+.pv li::before{content:'';flex:none;width:7px;height:7px;border-radius:50%;background:var(--page-acc);margin-top:9px}
+.pv-table{display:grid;gap:0}
+.pv-table div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:16px;padding:13px 0;border-top:1px solid var(--page-line);font-size:15px}
+.pv-table div:first-child{border-top:0;padding-top:0}
+.pv-table b{font-weight:600}
+.pv-table span{color:var(--page-mute)}
+.flink{color:var(--page-text);text-underline-offset:3px}
+.flink:hover{color:var(--page-acc)}
+@media (max-width:860px){.pv-grid{grid-template-columns:minmax(0,1fr)}.pv-table div{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+</head>
+<body>
+<div class="scrollbar" id="sbar" aria-hidden="true"></div>
+<div class="aurora" id="aurora" aria-hidden="true"><i data-par="-0.04"></i><i data-par="-0.07"></i><i data-par="-0.05"></i></div>
+<div class="glow" id="glow" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="logo">M</span>MyNotch</a>
+    <nav aria-label="Sections">
+      <a href="#features">Features</a>
+      <a href="#themes">Themes</a>
+      <a href="#honest">Facts</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#install">Install</a>
+    </nav>
+    <span class="spacer"></span>
+    <a class="btn main small" href="#install">Get it</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<div class="hero">
+  <div class="shapes" aria-hidden="true"><b data-par="-0.12"></b><b data-par="-0.2"></b><b data-par="-0.08"></b><b data-par="-0.16"></b></div>
+  <div class="wrap">
+    <div class="pillhead">
+      <h1>A notch for<b>your Windows screen</b></h1>
+    </div>
+    <p class="lead">A slim black bar at the top of your screen. It shows your song, your timer and your meetings. Hover it, and it opens into music, AI, apps and tools.</p>
+    <div class="cta">
+      <a class="btn main" href="#install">How to install</a>
+      <a class="btn ghost" href="#features">See what it does</a>
+    </div>
+    <div class="trust">
+      <span><i class="dot"></i>Early build, made for Windows 11</span>
+      <span>Built on .NET 8</span>
+      <span>One-file installer, .NET included</span>
+    </div>
+
+    <div class="stage">
+      <div class="screen">
+        <div class="bar" id="bar" aria-live="polite">
+          <div class="slot" id="slot"></div>
+        </div>
+      </div>
+      <div class="states" id="states" role="group" aria-label="Bar states">
+        <button type="button" data-s="0" aria-pressed="true">Idle</button>
+        <button type="button" data-s="1" aria-pressed="false">Song</button>
+        <button type="button" data-s="2" aria-pressed="false">Timer</button>
+        <button type="button" data-s="3" aria-pressed="false">Meeting</button>
+        <button type="button" data-s="4" aria-pressed="false">Alert</button>
+      </div>
+      <p class="caption" id="cap"></p>
+      <div class="fbud" id="fb1" style="left: -4%; top: -26px;"><span class="tag"></span><span class="bd cat"></span></div>
+      <div class="fbud" id="fb2" style="right: -3%; top: 18px;"><span class="tag"></span><span class="bd jel"></span></div>
+      <div class="fbud" id="fb3" style="left: 3%; bottom: -18px;"><span class="tag"></span><span class="bd rob"></span></div>
+      <div class="fbud" id="fb4" style="right: 6%; bottom: -24px;"><span class="tag"></span><span class="bd pln"></span></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ================= SCROLL STORY ================= -->
+<section class="story" id="story" aria-label="How the bar grows">
+  <div class="sticky">
+    <div class="stg">
+      <div class="sbar" id="sbarS" role="img" aria-label="The bar grows from a thin line into the full notch">
+        <div class="panel" id="spanel">
+          <div><small>Now playing</small>48 Rhymes</div>
+          <div><small>Up next</small>Standup 3:45</div>
+          <div><small>Timer</small>18:24</div>
+          <div><small>Battery</small>94%</div>
+        </div>
+      </div>
+      <div class="cap" id="scap"><h2 id="sh2"></h2><p id="sp"></p></div>
+      <div class="dots" id="sdots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="hint">Keep scrolling</div>
+  </div>
+</section>
+<!-- ================= FEATURES ================= -->
+<section id="features">
+  <div class="wrap">
+    <p class="eyebrow">What it does</p>
+    <h2 class="big rv">Everything sits one hover away</h2>
+    <p class="sub rv">Rest the mouse on the bar and it opens with a small spring. Eight tabs, which you choose. It never takes the keyboard from the app you are typing in.</p>
+
+    <!-- music -->
+    <div class="feat rv" style="margin-top: 56px;">
+      <div class="copy">
+        <h3>Music that feels alive</h3>
+        <p>Works with Spotify, YouTube Music and any app that shows what is playing. Press play on the picture and try it.</p>
+        <ul>
+          <li>A spinning vinyl peeks out behind the cover, and stops when you pause</li>
+          <li>The last song and Up next sit either side. Click one to skip</li>
+          <li>Drag the seek bar, switch speakers or headphones from the notch</li>
+        </ul>
+        <p class="note">The songs in this picture are examples. Your own music shows up from whatever app is playing.</p>
+      </div>
+      <div class="pic g1">
+        <div class="island" id="mp">
+          <div class="ic"><b>Home</b><b class="on">Media</b><b>Alerts</b><b>Calendar</b></div>
+          <div class="music">
+            <button type="button" class="mini l" id="mpPrev" aria-label="Previous song"><span class="mt1" id="mpPrevT"></span></button>
+            <div class="cover" id="mpCover"><div class="disc"></div><div class="alb" id="mpAlb"></div></div>
+            <button type="button" class="mini r" id="mpNext" aria-label="Next song"><span class="mt1" id="mpNextT"></span></button>
+          </div>
+          <div class="mtitle"><b id="mpTitle"></b><span id="mpArtist"></span></div>
+          <div class="seekrow"><span id="mpCur">0:00</span><div class="seek2" id="mpSeek" role="slider" aria-label="Song position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i id="mpFill"></i></div><span id="mpDur">0:00</span></div>
+          <div class="ctl2">
+            <button type="button" id="mpPrev2" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM20 6v12L9.5 12z"></path></svg></button>
+            <button type="button" class="p" id="mpPlay" aria-label="Play or pause"><svg viewBox="0 0 24 24" id="mpPlayIc"><path d="M7 5v14l12-7z"></path></svg></button>
+            <button type="button" id="mpNext2" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM4 6v12l10.5-6z"></path></svg></button>
+            <span class="eq2" id="mpEq"><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- buddies -->
+    <div class="feat flip rv">
+      <div class="pic g2">
+        <div class="buds">
+          <div><span class="bd cat"></span>Dancing</div>
+          <div><span class="bd jel"></span>Calm, focus timer</div>
+          <div><span class="bd rob"></span>Low battery</div>
+          <div><span class="bd pln"></span>Asleep after 11 pm</div>
+        </div>
+      </div>
+      <div class="copy">
+        <h3>Tiny companions</h3>
+        <p>Eight buddies that react to what your PC is doing. They can live on your wallpaper too, with no box around them.</p>
+        <ul>
+          <li>They move to the music, by how loud your PC is playing. Nothing is recorded</li>
+          <li>They turn red in a meeting and amber while a timer runs</li>
+          <li>Quiet buddies turns off the random hops and speech bubbles</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- AI -->
+    <div class="feat rv">
+      <div class="copy">
+        <h3>Ask any AI from the notch</h3>
+        <p>Press Alt + A from anywhere. You bring your own key, and it stays in Windows Credential Manager.</p>
+        <ul>
+          <li>ChatGPT, Claude, Gemini, Perplexity, or Ollama on your own PC</li>
+          <li>Add any OpenAI-compatible service, such as Mistral, Groq, DeepSeek or OpenRouter</li>
+          <li>AWS Quick and Copilot open with your question already copied</li>
+        </ul>
+      </div>
+      <div class="pic g3">
+        <div class="island">
+          <div class="ic"><b>Ask with</b><b>ChatGPT</b><b class="on">Claude</b><b>Gemini</b></div>
+          <div class="tile">Summarise my meeting notes</div>
+          <div class="tile mt" style="background: rgba(61, 220, 151, 0.16); border: 1px solid rgba(61, 220, 151, 0.4);">Three decisions, two open questions, and one deadline on Friday.</div>
+          <div class="row mt">
+            <div class="tile"><small>Claude</small>Connected</div>
+            <div class="tile"><small>Ollama</small>Connected</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- home -->
+    <div class="feat flip rv">
+      <div class="pic g4">
+        <div class="island">
+          <div class="ic"><b class="on">Home</b><b>Media</b><b>Alerts</b></div>
+          <div class="homeg">
+            <div class="np">
+              <div class="bigcover"><span></span></div>
+              <b>48 Rhymes</b><small>Hanumankind</small>
+              <div class="seek"></div>
+            </div>
+            <div class="qt">
+              <div class="qth"><small>Quick tools</small><em>Edit</em></div>
+              <div class="qtg" id="qtg">
+                <span class="qtile" style="--c: #3DDC97;"><i></i>Screenshot</span>
+                <span class="qtile" style="--c: #FF6B5B;"><i></i>Recording</span>
+                <span class="qtile" style="--c: #7FD1FF;"><i></i>Snip</span>
+                <span class="qtile" style="--c: #FF9F0A;"><i></i>Word</span>
+              </div>
+              <button type="button" class="plus" id="qtPlus" aria-label="Add a tile">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="copy">
+        <h3>A Home that is yours</h3>
+        <p>The big cover sits on the left. On the right, your own Quick tools. Press the green + to add one.</p>
+        <ul>
+          <li>Screenshot, snip and screen recording. The island closes first, so it is never in the picture</li>
+          <li>Add any app from your Start menu, with its real icon, or any file</li>
+          <li>Alt + Space finds apps, files, folders and settings, and does sums</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- desktop widgets -->
+    <div class="feat rv">
+      <div class="copy">
+        <h3>Put widgets anywhere</h3>
+        <p>Widgets and buddies can leave the island and sit right on your wallpaper. Drag them where you like.</p>
+        <ul>
+          <li>Right-click a widget to add, resize or remove it</li>
+          <li>Choose Edit layout, then drag. They snap to a neat grid</li>
+          <li>Press Win + D to see them any time</li>
+        </ul>
+        <p class="note">Try it: drag the tiles on the picture.</p>
+      </div>
+      <div class="pic g2">
+        <div class="desk" id="desk">
+          <div class="dw" id="dw1" style="left: 6%; top: 10%;"><small>Flip clock</small><b>03:47</b></div>
+          <div class="dw" id="dw2" style="left: 52%; top: 8%;"><small>Weather</small><b>24°</b><span>Clear</span></div>
+          <div class="dw rings" id="dw3" style="left: 8%; top: 56%;"><small>Battery</small><b>99%</b></div>
+          <div class="dw bud" id="dw4" style="left: 62%; top: 60%;"><span class="bd cat"></span></div>
+          <div class="taskb"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- customise the bar -->
+    <div class="feat flip rv">
+      <div class="pic g1">
+        <div class="barpick" id="barpick">
+          <div class="bp" aria-live="polite"><span class="l" id="bpL"></span><span class="c" id="bpC"></span><span class="r" id="bpR"></span></div>
+          <div class="opts" id="bpOpts" role="group" aria-label="Bar items"></div>
+          <div class="hint">Tap an item to add it to the bar or take it off</div>
+        </div>
+      </div>
+      <div class="copy">
+        <h3>You decide what is on the bar</h3>
+        <p>The closed bar has three places: left, centre and right. Put in only what you like. Search and the bell are off until you want them.</p>
+        <ul>
+          <li>Buddy, song cover, clock, date, battery, timer, weather, CPU and more</li>
+          <li>Reorder items, or move them between left, centre and right</li>
+          <li>Alt + Space still opens search, even with the button off</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- line mode -->
+    <div class="feat rv">
+      <div class="copy">
+        <h3>A line when you are busy</h3>
+        <p>On the desktop it is the normal bar. Inside any app it shrinks to a thin line, so it never covers your tabs or title bar.</p>
+        <ul>
+          <li>Touch the very top of the screen above the line and it opens in full</li>
+          <li>The line flashes coral for a moment when something new arrives</li>
+          <li>Choose the line's width and thickness in Settings, or turn it off</li>
+        </ul>
+        <p class="note">Try it: press the button on the picture.</p>
+      </div>
+      <div class="pic g2">
+        <div class="lm" id="lm">
+          <div class="app"><i style="width: 60%;"></i><i></i><i style="width: 80%;"></i><i style="width: 45%;"></i></div>
+          <div class="isl" id="lmIsl"><span>11:42</span><span>94%</span></div>
+          <button type="button" id="lmBtn" aria-pressed="false">Touch the top edge</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- status buddy -->
+    <div class="feat flip rv">
+      <div class="pic g3">
+        <div class="sb">
+          <div class="st"><span class="dot"></span>Idle</div>
+          <div class="st d"><span class="dot"></span>Music</div>
+          <div class="st k"><span class="dot"></span>New alert</div>
+          <div class="st t"><span class="dot"></span>Timer</div>
+          <div class="st m"><span class="dot"></span>In a call</div>
+        </div>
+      </div>
+      <div class="copy">
+        <h3>A buddy on the bar</h3>
+        <p>Where a plain green dot used to sit, a small buddy tells you what is happening, before you even open the notch.</p>
+        <ul>
+          <li>It breathes when all is quiet, dances to your music and hops once for a new alert</li>
+          <li>It turns amber while a timer runs and red while you are in a call</li>
+          <li>Hover it for a short note, click it to open the notch</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- animation speed -->
+    <div class="feat rv">
+      <div class="copy">
+        <h3>Motion at your speed</h3>
+        <p>The notch opens with a small spring and closes without a bounce. Make it quicker, calmer or slower, or turn motion off.</p>
+        <ul>
+          <li>Snappy, Normal, Calm or Slow. Only the length of the movement changes</li>
+          <li>Reduce motion makes every animation instant, and follows Windows by default</li>
+          <li>Hovering still opens it quickly, even on Slow</li>
+        </ul>
+        <p class="note">Pick a speed and press Open on the picture.</p>
+      </div>
+      <div class="pic g4">
+        <div style="width: 100%;">
+          <div class="spd" id="spd" role="group" aria-label="Animation speed">
+            <button type="button" data-s=".35" aria-pressed="false">Snappy</button><button type="button" data-s=".5" aria-pressed="true">Normal</button>
+            <button type="button" data-s=".8" aria-pressed="false">Calm</button><button type="button" data-s="1.3" aria-pressed="false">Slow</button>
+          </div>
+          <div class="spdbar" id="spdbar"></div>
+          <div class="spd" style="margin: 14px 0px 0px;"><button type="button" id="spdGo">Open</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- clipboard and shelf -->
+    <div class="feat flip rv">
+      <div class="pic g1">
+        <div class="island">
+          <div class="ic"><b>Home</b><b>Media</b><b class="on">Shelf</b><b>Widgets</b></div>
+          <div class="row mt">
+            <div class="tile"><small>resume.pdf</small>PDF</div>
+            <div class="tile"><small>notch-mock.png</small>PNG</div>
+            <div class="tile"><small>build.zip</small>ZIP</div>
+          </div>
+          <div class="tile mt"><small>Clipboard</small>dotnet new winui3 -n MyNotch</div>
+          <div class="tile mt"><small>2 min ago</small>https://example.com/notes</div>
+        </div>
+      </div>
+      <div class="copy">
+        <h3>A shelf and a clipboard</h3>
+        <p>Drag a file toward the top of the screen and the notch holds it for you. Drag it out again when you need it.</p>
+        <ul>
+          <li>Files wait on the shelf, across apps and restarts</li>
+          <li>Your last few copied items are kept, so nothing you copied is lost</li>
+          <li>Click an item to copy it again. The history clears when you quit</li>
+        </ul>
+      </div>
+    </div>
+  </div></section>
+
+<!-- ================= THEMES ================= -->
+<section id="themes" style="padding-top: 0px;">
+  <div class="wrap">
+    <div class="themes">
+      <div>
+        <p class="eyebrow">Make it yours</p>
+        <h2 class="big rv">Seven themes, four sizes</h2>
+        <p class="sub rv">Pick one and the sample changes. Auto follows Windows light, dark and high contrast. If Windows transparency is off, the glass themes turn solid so the text stays readable.</p>
+        <div class="chips" id="chips" role="group" aria-label="Themes"></div>
+        <div class="sizes" id="sizes" role="group" aria-label="Sizes"></div>
+      </div>
+      <div class="sample">
+        <div class="wrapi" id="wrapi">
+          <div class="island" id="sIsland">
+            <div class="ic" id="sIc"><b>Home</b><b class="on acc">Media</b><b>Alerts</b></div>
+            <div class="tile" id="sT1"><small>Now playing</small>48 Rhymes</div>
+            <div class="row mt">
+              <div class="tile" id="sT2"><small>Timer</small>18:42</div>
+              <div class="tile" id="sT3"><small>Battery</small>99%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MORE ================= -->
+<section style="padding-top: 0px;">
+  <div class="wrap">
+    <p class="eyebrow">And for your work day</p>
+    <h2 class="big rv">The quiet parts</h2>
+    <div class="more" style="margin-top: 44px;">
+      <div class="rv"><h3>Meeting controls</h3><p>In Teams, Zoom or Google Meet, the bar shows the call time with Mute, Camera and Leave.</p></div>
+      <div class="rv"><h3>Privacy dots</h3><p>A green dot for the camera, an orange dot for the microphone, and the app that is using it.</p></div>
+      <div class="rv"><h3>Window stash</h3><p>Drag any window onto the notch to hide it. Click it in the list to bring it back.</p></div>
+      <div class="rv"><h3>Full screen and monitors</h3><p>It fades away for videos and games. Pick a display, or let it follow your mouse.</p></div>
+      <div class="rv"><h3>Widgets</h3><p>Flip clock, weather, system rings, month calendar, screen time. On the island, or on your wallpaper.</p></div>
+      <div class="rv"><h3>Timer and Pomodoro</h3><p>25, 50, 5 and 15 minute timers, a stopwatch, and a thin progress line on the closed bar.</p></div>
+    </div>
+    <div class="keys rv" aria-label="Keyboard shortcuts">
+      <div><kbd>Alt</kbd> + <kbd>Space</kbd><p>Search apps, files, folders and settings</p></div>
+      <div><kbd>Alt</kbd> + <kbd>A</kbd><p>Ask an AI from anywhere</p></div>
+      <div><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Q</kbd><p>Open AWS Quick</p></div>
+      <div><kbd>Esc</kbd><p>Close the notch</p></div>
+      <div><kbd>1</kbd> – <kbd>9</kbd><p>Jump to a tab while it is open</p></div>
+      <div><kbd>←</kbd> <kbd>→</kbd><p>Move between tabs</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HONEST FACTS ================= -->
+<section id="honest" style="padding-top: 0px;">
+  <div class="wrap">
+    <div class="honest">
+      <div class="rv">
+        <p class="eyebrow">The facts</p>
+        <div class="stat">15,000+</div>
+        <p class="sub" style="margin-top: 12px;">lines of C# and XAML in 47 files. Built on .NET 8 and WPF.</p>
+      </div>
+      <div class="rv">
+        <h3>Private by default</h3>
+        <ul>
+          <li>Camera and microphone status comes from Windows itself</li>
+          <li>AI keys live in Windows Credential Manager, never in a settings file</li>
+          <li>Your music level is read from Windows. Nothing is recorded</li>
+          <li>No account is needed to use the notch</li>
+        </ul>
+        <h3 style="margin-top: 26px;">Still early</h3>
+        <ul>
+          <li>Markets shows your symbols, but live prices are not connected yet</li>
+          <li>Windows run as administrator cannot be hidden</li>
+          <li>Meeting buttons use each app’s own shortcuts, which can change</li>
+          <li>Soft glass can look flat on some PCs. The Black theme always looks right</li>
+          <li>The newest icons need Windows 11. Windows 10 shows similar ones</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= PRIVACY ================= -->
+<section id="privacy" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">Privacy</p>
+    <h2 class="big rv">What MyNotch does with your data</h2>
+    <p class="sub rv">MyNotch has no account, no analytics, no crash reporting and no update checker. It sends data only when you use a feature that needs the internet, and only to the service that feature uses.</p>
+
+    <div class="pv-grid">
+      <div class="pv rv">
+        <h3>Stays on your PC</h3>
+        <ul>
+          <li>Your settings and your app buttons</li>
+          <li>Clipboard history, kept in memory and not saved to disk</li>
+          <li>A 14-day screen-time record: which app was in front, per hour. App names and seconds only</li>
+          <li>Camera and microphone status, your music level and your open windows. These are read from Windows and go nowhere</li>
+          <li>AI keys and Google sign-in, stored in Windows Credential Manager</li>
+        </ul>
+      </div>
+      <div class="pv rv">
+        <h3>Leaves your PC, only when you use it</h3>
+        <div class="pv-table" role="table" aria-label="What is sent, to whom">
+          <div role="row"><b role="cell">Weather</b><span role="cell">The city you typed goes to Open-Meteo</span></div>
+          <div role="row"><b role="cell">AI chat</b><span role="cell">Your message and chat history go to the AI service you picked, with your own key</span></div>
+          <div role="row"><b role="cell">Google (optional)</b><span role="cell">Read-only access to unread Gmail and Calendar, so MyNotch can show them</span></div>
+          <div role="row"><b role="cell">App icons</b><span role="cell">For a website link you added, the icon comes from Google’s icon service, or the site itself</span></div>
+          <div role="row"><b role="cell">YouTube Music mini player</b><span role="cell">Normal web browsing inside the mini player</span></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="sub rv" style="margin-top:28px">You can turn any of these off or never use them. With no AI key and no Google sign-in, the only thing sent is the weather city (New Delhi until you change it). Turn the weather off and nothing is sent.</p>
+    <p class="rv" style="margin-top:22px"><a class="btn ghost" href="privacy.html">Read the full privacy policy</a></p>
+  </div>
+</section>
+<!-- ================= INSTALL ================= -->
+<section id="install" class="final">
+  <div class="wrap">
+    <p class="eyebrow">Try it</p>
+    <h2 class="big rv">Three steps to a notch</h2>
+    <div class="steps" style="text-align: left;">
+      <div class="rv"><h3>Install</h3><p>Download <b>MyNotch-Setup-1.0.exe</b> and double-click it. It sets up MyNotch and adds it to your Start menu. Everything MyNotch needs, including .NET, is inside the installer. It is an early build, so it may have rough edges.</p></div>
+      <div class="rv"><h3>Start</h3><p>A tray icon sits by the clock. Turn on Start with Windows from it, if you want the notch every time you sign in.</p></div>
+      <div class="rv"><h3>Try</h3><p>Hover the top of your screen. Alt + Space to search, Alt + A to ask an AI.</p></div>
+    </div>
+    <div class="cta" style="margin-top: 34px; justify-content: center;">
+      <a class="btn main" id="dl" href="#install" aria-describedby="dlnote" data-file="MyNotch-Setup-1.0.exe">Download MyNotch-Setup-1.0.exe</a>
+    </div>
+    <p class="sub" id="dlnote" style="margin: 18px auto 0px;">Early build, made and tested on Windows 11. The file is about the size of a normal app, and you do not need to install anything else first. Windows may show a blue “Windows protected your PC” box the first time, because the installer isn’t signed yet. Choose <b>More info</b>, then <b>Run anyway</b>.</p>
+    <p class="sub" style="margin: 10px auto 0px; font-size: 13px;">If the download doesn’t start, <a id="dlalt" href="https://drive.google.com/file/d/1YpAhn0h451ct5yQDxR2noQm_9Nh5bOTZ/view?usp=sharing" target="_blank" rel="noopener">open it in Google Drive</a> and choose Download.</p>
+    <details class="rv" style="margin: 26px auto 0px; max-width: 640px; text-align: left;">
+      <summary style="cursor: pointer; font-weight: 600;">Need to build it yourself?</summary>
+      <p class="sub" style="margin: 12px 0px 0px;">Run <code>Install MyNotch.bat</code> from the project folder, or <code>Build MSIX.bat</code> to get a Start menu app. Building from source needs the .NET 8 SDK. Running the installer does not.</p>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>MyNotch · a notch for Windows · <a href="privacy.html" class="flink">Privacy policy</a></span>
+    <span>Early build. Made on a Windows 11 laptop.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.classList.add('js');
+
+  /* ----- hero bar: five real states, loops, and can be clicked ----- */
+  var bar = document.getElementById('bar'), slot = document.getElementById('slot');
+  var cap = document.getElementById('cap');
+  var btns = [].slice.call(document.querySelectorAll('#states button'));
+  var S = [
+    { wide:false, cap:'Idle. The logo, the time and your battery.',
+      html:'<span class="logo">M</span><span class="name">MyNotch</span><span class="grow t" style="text-align:center">3:47 PM</span><span class="batt"><s></s>99%</span>' },
+    { wide:true, cap:'A song is playing. Art, a buddy and controls on hover.',
+      html:'<span class="art"></span><span class="bud"></span><span class="name grow">48 Rhymes</span><span class="eq"><i></i><i></i><i></i><i></i></span>' },
+    { wide:false, cap:'A timer is running. The countdown replaces the battery.',
+      html:'<span class="logo">M</span><span class="grow t" style="text-align:center">3:47 PM</span><span class="t" style="color:#FF9F0A">18:42</span><span class="tline"></span>' },
+    { wide:true, cap:'In a meeting. A red dot and the call time.',
+      html:'<span class="logo">M</span><span class="rec"></span><span class="name grow">Teams</span><span class="t" style="color:#FF6B5B">00:12:48</span>' },
+    { wide:true, cap:'A pop-up. The bar widens for volume, the charger or low battery.',
+      html:'<span class="name">Volume 64%</span><span class="lvl"></span>' }
+  ];
+  var cur = 0, timer = null, paused = false;
+  function show(i, instant) {
+    cur = i;
+    btns.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+    cap.textContent = S[i].cap;
+    function apply() {
+      slot.innerHTML = S[i].html;
+      bar.classList.toggle('wide', S[i].wide);
+      slot.classList.remove('out');
+    }
+    if (instant || reduce) { apply(); return; }
+    slot.classList.add('out');
+    setTimeout(apply, 220);
+  }
+  function loop() {
+    clearInterval(timer);
+    if (reduce) return;
+    timer = setInterval(function () { if (!paused) show((cur + 1) % S.length); }, 3200);
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () { show(+b.getAttribute('data-s')); paused = true; clearInterval(timer); });
+  });
+  show(0, true); loop();
+
+  /* ----- theme switcher ----- */
+  var TH = [
+    { n:'Black',        bg:'#000000', cd:'#18181B', tx:'#F4F4F5', ac:'#3DDC97', ak:'#000' },
+    { n:'Light',        bg:'#F4F4F5', cd:'#FFFFFF', tx:'#18181B', ac:'#1E9E6A', ak:'#fff' },
+    { n:'Translucent',  bg:'#24262B', cd:'#33363D', tx:'#F4F4F5', ac:'#3DDC97', ak:'#000' },
+    { n:'Glass',        bg:'#2C3440', cd:'#3B4656', tx:'#FFFFFF', ac:'#7FD1FF', ak:'#000' },
+    { n:'Soft glass',   bg:'#33343A', cd:'#45464E', tx:'#FFFFFF', ac:'#FFFFFF', ak:'#000' },
+    { n:'Mica',         bg:'#202A3A', cd:'#2B3A52', tx:'#F4F4F5', ac:'#60A5FA', ak:'#000' },
+    { n:'High contrast',bg:'#000000', cd:'#000000', tx:'#FFFFFF', ac:'#FFFF00', ak:'#000' }
+  ];
+  var SZ = [['Compact',320],['Default',380],['Large',460],['Extra large',560]];
+  var chips = document.getElementById('chips'), sizes = document.getElementById('sizes');
+  var isl = document.getElementById('sIsland'), wrapi = document.getElementById('wrapi');
+  var tiles = [document.getElementById('sT1'), document.getElementById('sT2'), document.getElementById('sT3')];
+  TH.forEach(function (t, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = t.n; b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+    b.addEventListener('click', function () { setTheme(i); }); chips.appendChild(b);
+  });
+  SZ.forEach(function (s, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.innerHTML = s[0] + '<br>' + s[1]; b.setAttribute('aria-pressed', i === 3 ? 'true' : 'false');
+    b.addEventListener('click', function () { setSize(i); }); sizes.appendChild(b);
+  });
+  function setTheme(i) {
+    var t = TH[i];
+    [].forEach.call(chips.children, function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+    isl.style.background = t.bg; isl.style.color = t.tx;
+    isl.style.borderColor = t.n === 'High contrast' ? '#fff' : 'transparent';
+    tiles.forEach(function (el) { el.style.background = t.cd; el.style.border = t.n === 'High contrast' ? '1px solid #fff' : '0'; });
+    [].forEach.call(isl.querySelectorAll('.ic b'), function (b) { b.style.background = t.cd; b.style.color = t.tx; });
+    var on = isl.querySelector('.ic b.on'); on.style.background = t.ac; on.style.color = t.ak;
+  }
+  function setSize(i) {
+    [].forEach.call(sizes.children, function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+    wrapi.style.width = Math.round(SZ[i][1] / 560 * 100) + '%';
+  }
+  setTheme(0); setSize(3);
+
+
+  /* ----- live music mock ----- */
+  var SONGS = [
+    { t:'Midnight Drive', a:'Neon Harbor',  d:198, c:'#1F5A44' },
+    { t:'Glass Rooftops', a:'Aria Vale',     d:224, c:'#3B2F73' },
+    { t:'Slow Tide',      a:'The Lanterns',  d:176, c:'#7A3B2E' },
+    { t:'Paper Planes',   a:'Kiro & June',   d:205, c:'#1E5B6B' }
+  ];
+  var sI = 0, sPos = 0, sPlay = false, sTick = null;
+  var $ = function (id) { return document.getElementById(id); };
+  var mpCover = $('mpCover');
+  function fmt(s) { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function paintSong() {
+    var s = SONGS[sI], p = SONGS[(sI + SONGS.length - 1) % SONGS.length], n = SONGS[(sI + 1) % SONGS.length];
+    $('mpTitle').textContent = s.t; $('mpArtist').textContent = s.a; $('mpDur').textContent = fmt(s.d);
+    $('mpAlb').style.background = s.c;
+    $('mpPrevT').style.background = p.c; $('mpNextT').style.background = n.c;
+    $('mpPrev').title = p.t; $('mpNext').title = n.t;
+    paintPos();
+  }
+  function paintPos() {
+    var s = SONGS[sI]; $('mpCur').textContent = fmt(sPos);
+    $('mpFill').style.width = (sPos / s.d * 100) + '%';
+    $('mpSeek').setAttribute('aria-valuenow', Math.round(sPos / s.d * 100));
+  }
+  function setPlay(on) {
+    sPlay = on; mpCover.classList.toggle('play', on); $('mpEq').classList.toggle('on', on && !reduce);
+    $('mpPlayIc').innerHTML = on ? '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>' : '<path d="M7 5v14l12-7z"/>';
+    clearInterval(sTick);
+    if (on) sTick = setInterval(function () { sPos += 1; if (sPos >= SONGS[sI].d) go(1); else paintPos(); }, 1000);
+  }
+  function go(dir) { sI = (sI + dir + SONGS.length) % SONGS.length; sPos = 0; paintSong(); mpCover.animate && !reduce && $('mpAlb').animate([{ transform:'scale(.9)', opacity:.6 }, { transform:'scale(1)', opacity:1 }], { duration:300, easing:'ease-out' }); }
+  $('mpPlay').addEventListener('click', function () { setPlay(!sPlay); });
+  $('mpPrev').addEventListener('click', function () { go(-1); }); $('mpPrev2').addEventListener('click', function () { go(-1); });
+  $('mpNext').addEventListener('click', function () { go(1); });  $('mpNext2').addEventListener('click', function () { go(1); });
+  function seekAt(x) { var r = $('mpSeek').getBoundingClientRect(); var f = Math.min(1, Math.max(0, (x - r.left) / r.width)); sPos = Math.round(f * SONGS[sI].d); paintPos(); }
+  $('mpSeek').addEventListener('click', function (e) { seekAt(e.clientX); });
+  $('mpSeek').addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { sPos = Math.min(SONGS[sI].d - 1, sPos + 5); paintPos(); } if (e.key === 'ArrowLeft') { sPos = Math.max(0, sPos - 5); paintPos(); } });
+  paintSong(); sPos = 62; paintPos();
+  // start playing when the player scrolls into view (visual only, there is no sound)
+  if ('IntersectionObserver' in window) {
+    var mio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !window.__mpAuto) { window.__mpAuto = 1; setPlay(true); } }); }, { threshold: .5 });
+    mio.observe($('mp'));
+  }
+
+  /* ----- home: the green + adds a tile ----- */
+  var MORE = [['Any file','#A78BFA'],['Notepad','#60A5FA'],['Calculator','#F472B6'],['Browser','#34D399'],['Settings','#FBBF24']];
+  var mI = 0;
+  $('qtPlus').addEventListener('click', function () {
+    var g = $('qtg');
+    if (g.children.length >= 8) { while (g.children.length > 4) g.removeChild(g.lastChild); mI = 0; return; }
+    var m = MORE[mI % MORE.length]; mI++;
+    var t = document.createElement('span'); t.className = 'qtile'; t.style.setProperty('--c', m[1]);
+    t.innerHTML = '<i></i>' + m[0]; g.appendChild(t);
+  });
+
+  /* ----- desktop widgets: drag, snapped to a grid ----- */
+  var desk = $('desk'), STEP = 16;
+  [].forEach.call(desk.querySelectorAll('.dw'), function (el) {
+    var sx, sy, ox, oy, on = false;
+    el.addEventListener('pointerdown', function (e) { on = true; el.classList.add('drag'); el.setPointerCapture(e.pointerId); sx = e.clientX; sy = e.clientY; ox = el.offsetLeft; oy = el.offsetTop; e.preventDefault(); });
+    el.addEventListener('pointermove', function (e) {
+      if (!on) return;
+      var nx = Math.round((ox + e.clientX - sx) / STEP) * STEP, ny = Math.round((oy + e.clientY - sy) / STEP) * STEP;
+      nx = Math.max(0, Math.min(desk.clientWidth - el.offsetWidth, nx)); ny = Math.max(0, Math.min(desk.clientHeight - el.offsetHeight - 22, ny));
+      el.style.left = nx + 'px'; el.style.top = ny + 'px';
+    });
+    function up() { on = false; el.classList.remove('drag'); }
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  });
+
+  /* ----- reveal on scroll (one gentle fade, off for reduced motion) ----- */
+  var rv = [].slice.call(document.querySelectorAll('.rv'));
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: .12 });
+    rv.forEach(function (el) { io.observe(el); });
+  } else { rv.forEach(function (el) { el.classList.add('in'); }); }
+})();
+</script>
+
+
+
+<script>
+(function(){
+ var ITEMS={Buddy:'<span aria-hidden="true">\u25CF</span>',Cover:'<span aria-hidden="true">\u266A</span>',Clock:'11:42 PM',Date:'Fri 27',Battery:'94%',Timer:'18:24',Weather:'20\u00B0',Search:'\u2315',Bell:'\u266B'};
+ var S={L:['Buddy','Cover'],C:['Clock'],R:['Battery']};
+ var L=document.getElementById('bpL'),C=document.getElementById('bpC'),R=document.getElementById('bpR'),O=document.getElementById('bpOpts');
+ if(L&&C&&R&&O){
+  var place={Buddy:'L',Cover:'L',Clock:'C',Date:'C',Battery:'R',Timer:'R',Weather:'R',Search:'R',Bell:'R'};
+  function used(n){return S.L.indexOf(n)>-1||S.C.indexOf(n)>-1||S.R.indexOf(n)>-1}
+  function draw(){
+   L.innerHTML=S.L.map(function(n){return '<span>'+ITEMS[n]+'</span>'}).join('');
+   C.innerHTML=S.C.map(function(n){return '<span>'+ITEMS[n]+'</span>'}).join(' ');
+   R.innerHTML=S.R.map(function(n){return '<span>'+ITEMS[n]+'</span>'}).join('');
+   O.innerHTML='';
+   Object.keys(ITEMS).forEach(function(n){var b=document.createElement('button');b.type='button';b.textContent=n==='Cover'?'Song cover':n;b.setAttribute('aria-pressed',used(n));
+    b.onclick=function(){if(used(n)){['L','C','R'].forEach(function(k){S[k]=S[k].filter(function(x){return x!==n})})}else{S[place[n]].push(n)}draw()};O.appendChild(b)})}
+  draw();
+ }
+ var lm=document.getElementById('lm'),lb=document.getElementById('lmBtn');
+ if(lm&&lb){lb.onclick=function(){var o=lm.classList.toggle('open');lb.setAttribute('aria-pressed',o);lb.textContent=o?'Move away':'Touch the top edge'}}
+ var sp=document.getElementById('spd'),bar=document.getElementById('spdbar'),go=document.getElementById('spdGo');
+ if(sp&&bar&&go){
+  sp.querySelectorAll('button').forEach(function(b){b.onclick=function(){sp.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});bar.style.setProperty('--sp',b.dataset.s+'s')}});
+  go.onclick=function(){bar.classList.toggle('open');go.textContent=bar.classList.contains('open')?'Close':'Open'};
+ }
+})();
+</script>
+
+<script>
+(function(){
+ var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce)return;
+ // 1) scroll progress bar
+ var bar=document.getElementById('sbar');
+ function prog(){var h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+'%'}
+ addEventListener('scroll',prog,{passive:true});prog();
+ // 2) cursor glow (desktop pointers only)
+ var g=document.getElementById('glow');
+ if(g&&matchMedia('(pointer:fine)').matches){var raf=0,x=0,y=0;
+  addEventListener('pointermove',function(e){x=e.clientX;y=e.clientY;g.classList.add('on');if(!raf)raf=requestAnimationFrame(function(){g.style.left=x+'px';g.style.top=y+'px';raf=0})},{passive:true});
+  document.addEventListener('pointerleave',function(){g.classList.remove('on')})}
+ // 3) nav highlights the section you are in
+ var links=[].slice.call(document.querySelectorAll('.nav nav a'));
+ if('IntersectionObserver' in window&&links.length){
+  var map={};links.forEach(function(a){var id=a.getAttribute('href').slice(1);var s=document.getElementById(id);if(s)map[id]=a});
+  var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.removeAttribute('aria-current')});var a=map[e.target.id];if(a)a.setAttribute('aria-current','true')}})},{rootMargin:'-45% 0px -50% 0px'});
+  Object.keys(map).forEach(function(id){so.observe(document.getElementById(id))})}
+ // 4) 3D tilt on the feature pictures (a few degrees, follows the pointer)
+ if(matchMedia('(pointer:fine)').matches){
+  document.querySelectorAll('.feat .pic').forEach(function(el){
+   el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();var px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
+    el.style.transition='transform .08s linear';el.style.transform='perspective(900px) rotateX('+(-py*6).toFixed(2)+'deg) rotateY('+(px*8).toFixed(2)+'deg) translateZ(0)'});
+   el.addEventListener('pointerleave',function(){el.style.transition='transform .5s cubic-bezier(.2,.8,.2,1)';el.style.transform=''})})}
+ // 5) count-up for the big number once it scrolls into view
+ var st=document.querySelector('.stat');
+ if(st&&'IntersectionObserver' in window){var raw=st.textContent.trim();var m=raw.match(/^([\d,]+)(.*)$/);
+  if(m){var target=parseInt(m[1].replace(/,/g,''),10),suffix=m[2];
+   var co=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;co.disconnect();var t0=performance.now(),d=1400;
+    (function step(now){var k=Math.min(1,(now-t0)/d),v=Math.round(target*(1-Math.pow(1-k,3)));st.textContent=v.toLocaleString('en-US')+suffix;if(k<1)requestAnimationFrame(step)})(t0)},{threshold:.6});
+   st.textContent='0'+suffix;co.observe(st)}}
+ // 6) feature blocks reveal their own list items (uses the same .in class the page already sets)
+ if('IntersectionObserver' in window){var fo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');fo.unobserve(e.target)}})},{threshold:.2});
+  document.querySelectorAll('.feat').forEach(function(f){fo.observe(f)})}
+})();
+</script>
+
+<script>
+(function(){
+ var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce){
+  // static fallback for the story: show the finished notch with a plain caption
+  var h=document.getElementById('sh2'),p=document.getElementById('sp');
+  if(h)h.textContent='From a thin line to your whole day';if(p)p.textContent='Idle it is a line. Hover and it opens into music, timers, AI and your apps.';
+  return;
+ }
+ var fine=matchMedia('(pointer:fine)').matches;
+ // 1) parallax: anything with data-par moves at its own speed as you scroll
+ var pars=[].slice.call(document.querySelectorAll('[data-par]')),tick=false;
+ function par(){tick=false;var y=scrollY;pars.forEach(function(el){var k=parseFloat(el.getAttribute('data-par'))||0;el.style.transform='translate3d(0,'+(y*k).toFixed(1)+'px,0)'})}
+ addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(par)}},{passive:true});par();
+ // pictures in the feature blocks also drift slightly against the copy
+ var pics=[].slice.call(document.querySelectorAll('.feat .pic'));
+ function picPar(){pics.forEach(function(el){var r=el.getBoundingClientRect();if(r.bottom<-80||r.top>innerHeight+80)return;var d=(r.top+r.height/2-innerHeight/2)/innerHeight;el.style.setProperty('--py',(d*-18).toFixed(1)+'px')})}
+ addEventListener('scroll',function(){requestAnimationFrame(picPar)},{passive:true});picPar();
+ // 2) living background follows the pointer a little
+ var au=[].slice.call(document.querySelectorAll('#aurora i'));
+ if(fine&&au.length){addEventListener('pointermove',function(e){var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;au.forEach(function(el,i){var s=(i+1)*14;el.style.marginLeft=(x*s).toFixed(1)+'px';el.style.marginTop=(y*s).toFixed(1)+'px'})},{passive:true})}
+ // 3) floating buddies: drift, hop on their own, react to hover and click, eyes follow the pointer
+ var LINES={fb1:['Meow!','Purr…','Hi Rohan'],fb2:['Bloop!','*glows*','Float on'],fb3:['Beep boop','*whirr*','Online'],fb4:['Water me?','*grows*','Zzz…']};
+ var bs=[].slice.call(document.querySelectorAll('.fbud'));
+ bs.forEach(function(el,i){
+  var tag=el.querySelector('.tag'),id=el.id,ph=i*1.7,sp=.6+i*.13,amp=7+i*2;
+  function say(){var l=LINES[id];tag.textContent=l[Math.floor(Math.random()*l.length)];el.classList.add('say');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('say')},1500)}
+  function hop(){el.classList.remove('hopnow');void el.offsetWidth;el.classList.add('hopnow');setTimeout(function(){el.classList.remove('hopnow')},600)}
+  el.addEventListener('click',function(){say();hop()});
+  el.addEventListener('pointerenter',function(){say()});
+  el._hop=hop;
+  (function loop(t0){var t=t0/1000;el.style.transform='translate('+(Math.sin(t*sp+ph)*amp).toFixed(1)+'px,'+(Math.cos(t*sp*.8+ph)*amp*.7).toFixed(1)+'px)';requestAnimationFrame(loop)})(performance.now());
+ });
+ setInterval(function(){var b=bs[Math.floor(Math.random()*bs.length)];if(b&&b._hop&&!document.hidden)b._hop()},4200);
+ if(fine){addEventListener('pointermove',function(e){bs.forEach(function(el){var r=el.getBoundingClientRect();var dx=(e.clientX-(r.left+r.width/2))/220;el.style.setProperty('--lx',Math.max(-3,Math.min(3,dx*3)).toFixed(1)+'px');el.classList.add('look')})},{passive:true})}
+ // 4) scroll story: a thin line grows into the full notch as you scroll through the section
+ var story=document.getElementById('story'),sb=document.getElementById('sbarS'),pn=document.getElementById('spanel'),cap=document.getElementById('scap'),h2=document.getElementById('sh2'),sp2=document.getElementById('sp'),dots=[].slice.call(document.querySelectorAll('#sdots i'));
+ var STEPS=[['A thin line','Inside any app it stays out of the way. A line at the top of your screen.'],['Rest the mouse on it','It opens with a small spring, and your song and timer appear.'],['Everything one hover away','Music, AI, apps and tools, in tabs you choose.'],['And it goes back to a line','Move away and it folds up. Your keyboard never left your app.']];
+ var cur=-1,sq=false;
+ function setStep(n){if(n===cur)return;cur=n;cap.classList.remove('s');setTimeout(function(){h2.textContent=STEPS[n][0];sp2.textContent=STEPS[n][1];cap.classList.add('s')},180);dots.forEach(function(d,i){d.classList.toggle('on',i===n)})}
+ function story_(){sq=false;if(!story||!sb)return;var r=story.getBoundingClientRect(),total=story.offsetHeight-innerHeight;var k=Math.max(0,Math.min(1,-r.top/Math.max(1,total)));
+  // 0..0.2 line, 0.2..0.55 grows, 0.55..0.8 full, 0.8..1 folds back
+  var w=120,h=44,o=0;
+  function ease(x){return x*x*(3-2*x)}
+  if(k<.2){w=120;h=44}
+  else if(k<.55){var e=ease((k-.2)/.35);w=120+e*(Math.min(innerWidth*.92,720)-120);h=44+e*(250-44);o=e}
+  else if(k<.8){w=Math.min(innerWidth*.92,720);h=250;o=1}
+  else{var e2=ease((k-.8)/.2);var full=Math.min(innerWidth*.92,720);w=full-e2*(full-120);h=250-e2*(250-44);o=1-e2}
+  sb.style.width=w.toFixed(0)+'px';sb.style.height=h.toFixed(0)+'px';sb.style.borderRadius=Math.min(h/2,26)+'px';
+  pn.style.opacity=o.toFixed(2);[].forEach.call(pn.children,function(c,i){var q=Math.max(0,Math.min(1,(o-.25-i*.12)/.4));c.style.opacity=q.toFixed(2);c.style.transform='translateY('+((1-q)*10).toFixed(1)+'px)'});
+  setStep(k<.2?0:k<.55?1:k<.8?2:3)}
+ addEventListener('scroll',function(){if(!sq){sq=true;requestAnimationFrame(story_)}},{passive:true});addEventListener('resize',story_);story_();
+})();
+</script>
+<script>
+/* Download button.
+   PRIMARY_URL  : the GitHub Releases link. Paste it here once you have uploaded the installer.
+   FALLBACK_URL : the Google Drive page, shown as a second option.
+   If PRIMARY_URL is empty, the button uses the Drive link instead, so the page still works today. */
+(function(){
+  var PRIMARY_URL  = "https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/download/v1.0/MyNotch-Setup-1.0.exe";   // GitHub release v1.0. For a newer version, change v1.0 and the file name here
+  var FALLBACK_URL = "https://drive.google.com/file/d/1YpAhn0h451ct5yQDxR2noQm_9Nh5bOTZ/view?usp=sharing";
+  var b=document.getElementById('dl'), alt=document.getElementById('dlalt');
+  if(!b) return;
+  if(PRIMARY_URL){
+    b.href=PRIMARY_URL; b.setAttribute('download', b.getAttribute('data-file')||'');
+    if(alt){ alt.href=FALLBACK_URL; alt.textContent='open the Google Drive copy'; }
+  } else {
+    /* no GitHub link yet: send the main button to the Drive page (opens in a new tab, one extra click for Download) */
+    b.href=FALLBACK_URL; b.target='_blank'; b.rel='noopener';
+    if(alt){ alt.parentNode.style.display='none'; }
+  }
+})();
+</script>
+</body></html>
