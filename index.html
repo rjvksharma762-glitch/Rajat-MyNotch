@@ -352,6 +352,24 @@ main,header.nav{position:relative;z-index:1}
 .flink{color:var(--page-text);text-underline-offset:3px}
 .flink:hover{color:var(--page-acc)}
 @media (max-width:860px){.pv-grid{grid-template-columns:minmax(0,1fr)}.pv-table div{grid-template-columns:minmax(0,1fr)}}
+
+/* ---- SmartScreen explainer ---- */
+.warn{max-width:760px;margin:30px auto 0;text-align:left;background:var(--page-card);border:1px solid var(--page-line);border-left:3px solid var(--page-amber);border-radius:16px;padding:clamp(20px,3vw,30px)}
+.warn h3{font-size:19px;letter-spacing:-.01em;margin-bottom:10px}
+.warn>p{color:var(--page-mute);font-size:15.5px}
+.wsteps{list-style:none;margin:20px 0 4px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.wsteps li{display:grid;gap:12px;align-content:start;font-size:15.5px;color:var(--page-text);min-width:0}
+.wsteps li>span b:first-child{color:var(--page-amber)}
+.wpic{background:#0A1F4D;border-radius:12px;padding:16px;min-height:132px;display:flex;align-items:center}
+.wbox{width:100%;color:#fff;display:grid;gap:6px;font-size:12px;line-height:1.35}
+.wbox b{font:600 14px var(--page-body)}
+.wbox i{font-style:normal;color:#C9D6F2}
+.wbox u{text-decoration:none;color:#fff;border-bottom:2px solid var(--page-amber);justify-self:start;font-weight:600;padding-bottom:1px}
+.wbtns{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.wbtns em{font-style:normal;background:#fff;color:#0A1F4D;border-radius:4px;padding:5px 12px;font-weight:600;font-size:12px;outline:2px solid var(--page-amber);outline-offset:2px}
+.wbtns em.dim{background:transparent;color:#fff;outline:1px solid #6B87C7;outline-offset:0;font-weight:400}
+.wmore{margin-top:18px;font-size:14px;color:var(--page-mute)}
+@media (max-width:760px){.wsteps{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 </head>
@@ -820,7 +838,27 @@ main,header.nav{position:relative;z-index:1}
     <div class="cta" style="margin-top: 34px; justify-content: center;">
       <a class="btn main" id="dl" href="#install" aria-describedby="dlnote" data-file="MyNotch-Setup-1.0.exe">Download MyNotch-Setup-1.0.exe</a>
     </div>
-    <p class="sub" id="dlnote" style="margin: 18px auto 0px;">Early build, made and tested on Windows 11. The file is about the size of a normal app, and you do not need to install anything else first. Windows may show a blue “Windows protected your PC” box the first time, because the installer isn’t signed yet. Choose <b>More info</b>, then <b>Run anyway</b>.</p>
+    <p class="sub" id="dlnote" style="margin: 18px auto 0px;">Early build, made and tested on Windows 11. About 60 MB. You do not need to install anything else first.</p>
+    
+    <div class="warn rv" role="note" aria-labelledby="warnT">
+      <h3 id="warnT">Windows will warn you. That is expected.</h3>
+      <p>MyNotch is a new app and the installer is not code-signed yet, so Windows SmartScreen shows a blue box the first time. It does not mean the file is unsafe. It means Windows has not seen this file many times yet.</p>
+      <ol class="wsteps">
+        <li>
+          <div class="wpic" aria-hidden="true">
+            <div class="wbox"><b>Windows protected your PC</b><i>Microsoft Defender SmartScreen prevented an unrecognized app from starting.</i><u>More info</u></div>
+          </div>
+          <span><b>1.</b> On the blue box, click <b>More info</b>. It is a small link under the text.</span>
+        </li>
+        <li>
+          <div class="wpic" aria-hidden="true">
+            <div class="wbox"><b>Windows protected your PC</b><i>App: MyNotch-Setup-1.0.exe</i><span class="wbtns"><em>Run anyway</em><em class="dim">Don&rsquo;t run</em></span></div>
+          </div>
+          <span><b>2.</b> A new button, <b>Run anyway</b>, appears at the bottom. Click it, and the setup opens.</span>
+        </li>
+      </ol>
+      <p class="wmore">Want to check the file first? Its SHA-256 is on the <a href="https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/tag/v1.0" target="_blank" rel="noopener">release page</a>. In a terminal run <code>certutil -hashfile MyNotch-Setup-1.0.exe SHA256</code> and compare. Then <b>Run anyway</b> is safe to click.</p>
+    </div>
     <p class="sub" style="margin: 10px auto 0px; font-size: 13px;">If the download doesn’t start, <a href="https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/tag/v1.0" target="_blank" rel="noopener">open the release page on GitHub</a> and choose <b>MyNotch-Setup-1.0.exe</b> under Assets.</p>
     <details class="rv" style="margin: 26px auto 0px; max-width: 640px; text-align: left;">
       <summary style="cursor: pointer; font-weight: 600;">Need to build it yourself?</summary>
