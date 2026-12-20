@@ -58,3 +58,4 @@ MyNotch is a notch for the top of your Windows screen. It stays slim and out of 
 - Not code-signed yet, so Windows SmartScreen may show a warning. Click **More info**, then **Run anyway**.
 - Markets shows your symbols, but live prices are not connected yet.
 - Reading other apps' notifications needs the MSIX build.
+Download MyNotch-Setup.exe from the latest release (direct link: MyNotch-Setup.exe)
