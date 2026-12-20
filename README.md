@@ -58,4 +58,24 @@ MyNotch is a notch for the top of your Windows screen. It stays slim and out of 
 - Not code-signed yet, so Windows SmartScreen may show a warning. Click **More info**, then **Run anyway**.
 - Markets shows your symbols, but live prices are not connected yet.
 - Reading other apps' notifications needs the MSIX build.
-Download MyNotch-Setup.exe from the latest release (direct link: MyNotch-Setup.exe)
+
+## Install
+
+1. Download [**MyNotch-Setup-1.0.exe**](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/download/v1.0/MyNotch-Setup-1.0.exe) (or open the [release page](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/tag/v1.0)).
+2. Double-click **MyNotch-Setup-1.0.exe**. It installs for you only, so it does not ask for administrator rights.
+3. Tick **Start MyNotch when I sign in to Windows** if you want it every day.
+4. Hover the top of your screen.
+
+### "Windows protected your PC"
+
+MyNotch is not code-signed yet, so Windows SmartScreen may show a blue box.
+Click **More info**, then **Run anyway**. 
+
+    certutil -hashfile MyNotch-Setup-1.0.exe SHA256
+
+## Uninstall
+
+Settings > Apps > Installed apps > MyNotch > Uninstall.
+Your settings stay in `%LocalAppData%\MyNotch` until you delete that folder.
+
+
