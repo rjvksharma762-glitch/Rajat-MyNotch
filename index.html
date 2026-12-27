@@ -855,7 +855,7 @@ section[id],#try-notch{scroll-margin-top:88px}.btn.main{background:var(--page-ac
   <div class="wrap">
     <p class="eyebrow">Privacy</p>
     <h2 class="big rv">What MyNotch does with your data</h2>
-    <p class="sub rv">MyNotch has no account, no analytics, no crash reporting and no update checker. It sends data only when you use a feature that needs the internet, and only to the service that feature uses.</p>
+    <p class="sub rv">MyNotch has no account, no analytics, no crash reporting and no update checker. Online features can contact their respective services when used or enabled.</p>
 
     <div class="pv-grid">
       <div class="pv rv">
@@ -869,11 +869,11 @@ section[id],#try-notch{scroll-margin-top:88px}.btn.main{background:var(--page-ac
         </ul>
       </div>
       <div class="pv rv">
-        <h3>Leaves your PC, only when you use it</h3>
+        <h3>Online features and data sharing</h3>
         <div class="pv-table" role="table" aria-label="What is sent, to whom">
           <div role="row"><b role="cell">Weather</b><span role="cell">The city you typed goes to Open-Meteo</span></div>
-          <div role="row"><b role="cell">AI chat</b><span role="cell">Your message and chat history go to the AI service you picked, with your own key</span></div>
-          <div role="row"><b role="cell">Google (optional)</b><span role="cell">Read-only access to unread Gmail and Calendar, so MyNotch can show them</span></div>
+          <div role="row"><b role="cell">AI chat</b><span role="cell">Your message and recent chat history go to the AI service you picked, with your own key when required</span></div>
+          <div role="row"><b role="cell">Google (optional)</b><span role="cell">Read-only Gmail and Calendar access. If AI sharing is enabled, relevant requests can include unread email senders, subjects and snippets, plus event times, titles and locations.</span></div>
           <div role="row"><b role="cell">App icons</b><span role="cell">For a website link you added, the icon comes from Google&rsquo;s icon service, or the site itself</span></div>
           <div role="row"><b role="cell">YouTube Music mini player</b><span role="cell">Normal web browsing inside the mini player</span></div>
           <div role="row"><b role="cell">Synced lyrics</b><span role="cell">Song information is sent to LRCLIB to find matching lyrics, which are cached locally</span></div>
@@ -881,8 +881,8 @@ section[id],#try-notch{scroll-margin-top:88px}.btn.main{background:var(--page-ac
       </div>
     </div>
 
-    <p class="sub rv" style="margin-top:28px">The core notch works locally without an account. Internet-dependent features are optional and contact their respective services when used.</p>
-    <p class="rv" style="margin-top:22px"><a class="btn ghost" href="privacy.html">Read the full privacy policy</a></p>
+    <p class="sub rv" style="margin-top:28px">The core notch works locally without an account. Keep AI sharing confirmation enabled, disable mail or calendar sharing for sensitive accounts, and use trusted HTTPS addresses for remote AI providers (HTTP only for trusted local services).</p>
+    <p class="rv" style="margin-top:22px"><a class="btn ghost" href="privacy.html">Read the full privacy policy</a> <a class="btn ghost" href="https://github.com/rjvksharma762-glitch/Rajat-MyNotch/security/policy">Security policy</a></p>
   </div>
 </section>
 <!-- ================= INSTALL ================= -->
@@ -924,7 +924,7 @@ section[id],#try-notch{scroll-margin-top:88px}.btn.main{background:var(--page-ac
         <details><summary>Is MyNotch free? Do I need an account?</summary><p>The V23b installer is free to download. The core notch does not require an account. Optional AI services may require your own key or an account, and providers may charge for their service.</p></details>
         <details><summary>Which version of Windows is supported?</summary><p>MyNotch V23b was developed and tested on Windows 11. Windows 10 is not fully tested; behavior may vary across Windows versions and apps.</p></details>
         <details><summary>How can I verify the installer?</summary><p>The installer is currently unsigned. Only download it from the official GitHub V23b release. Compare its SHA-256 with the <a href="#install">published checksum</a> before running it if you trust the publisher.</p></details>
-        <details><summary>Do I have to connect AI or Google?</summary><p>No. They are optional. API keys are stored using Windows Credential Manager, and your requests go to your chosen provider only when you use it. Google integration is read-only for Gmail and Calendar. <a href="privacy.html">Read the privacy policy.</a></p></details>
+        <details><summary>Do I have to connect AI or Google?</summary><p>No. They are optional. API keys are stored using Windows Credential Manager, and your requests go to your chosen provider only when you use it. Google integration is read-only for Gmail and Calendar. Optional AI sharing can send email snippets and event locations as well as subjects and titles. The confirmation prompt is on by default; keep it on or disable sharing in Settings → AI. <a href="privacy.html">Read the privacy policy.</a></p></details>
         <details><summary>Why don't all music controls or notifications work?</summary><p>Media controls depend on the player and Windows media APIs. Other apps' notifications require the MSIX build and notification access. Lyrics availability depends on LRCLIB. Meeting shortcuts may vary by app.</p></details>
         <details><summary>Can I customize or uninstall MyNotch?</summary><p>Change the theme, bar, widgets, size and motion in Settings. To uninstall, use Windows Settings &gt; Apps &gt; Installed apps &gt; MyNotch. Your local settings remain unless you remove them separately.</p></details>
       </div>
@@ -938,7 +938,7 @@ section[id],#try-notch{scroll-margin-top:88px}.btn.main{background:var(--page-ac
 <footer>
   <div class="wrap">
     <div class="footer-brand"><span class="logo">M</span><div><strong>MyNotch</strong><p>Made for Windows 11 · V23b</p></div></div>
-    <div class="footer-links"><a href="https://github.com/rjvksharma762-glitch/Rajat-MyNotch" class="flink">GitHub</a><a href="https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/tag/V23b" class="flink">Releases</a><a href="#faq" class="flink">FAQ</a><a href="privacy.html" class="flink">Privacy policy</a><a href="https://github.com/rjvksharma762-glitch/Rajat-MyNotch/issues" class="flink">Feedback</a></div>
+    <div class="footer-links"><a href="https://github.com/rjvksharma762-glitch/Rajat-MyNotch" class="flink">GitHub</a><a href="https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/tag/V23b" class="flink">Releases</a><a href="#faq" class="flink">FAQ</a><a href="privacy.html" class="flink">Privacy policy</a><a href="https://github.com/rjvksharma762-glitch/Rajat-MyNotch/security/policy" class="flink">Security policy</a><a href="https://github.com/rjvksharma762-glitch/Rajat-MyNotch/issues" class="flink">Feedback</a></div>
   </div>
 </footer>
 
