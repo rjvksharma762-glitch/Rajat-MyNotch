@@ -831,35 +831,21 @@ main,header.nav{position:relative;z-index:1}
     <p class="eyebrow">Try it</p>
     <h2 class="big rv">Three steps to a notch</h2>
     <div class="steps" style="text-align: left;">
-      <div class="rv"><h3>Install</h3><p>Download <b>MyNotch-Setup-1.0.exe</b> and double-click it. It sets up MyNotch and adds it to your Start menu. Everything MyNotch needs, including .NET, is inside the installer. It is an early build, so it may have rough edges.</p></div>
+      <div class="rv"><h3>Install</h3><p>Download <b>MyNotch-Setup.exe</b> and double-click it. It sets up MyNotch and adds it to your Start menu. Everything MyNotch needs, including .NET, is inside the installer. It is an early build, so it may have rough edges.</p></div>
       <div class="rv"><h3>Start</h3><p>A tray icon sits by the clock. Turn on Start with Windows from it, if you want the notch every time you sign in.</p></div>
       <div class="rv"><h3>Try</h3><p>Hover the top of your screen. Alt + Space to search, Alt + A to ask an AI.</p></div>
     </div>
     <div class="cta" style="margin-top: 34px; justify-content: center;">
-      <a class="btn main" id="dl" href="#install" aria-describedby="dlnote" data-file="MyNotch-Setup-1.0.exe">Download MyNotch-Setup-1.0.exe</a>
+      <a class="btn main" id="dl" href="https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/download/V23b/MyNotch-Setup.exe" aria-describedby="dlnote" data-file="MyNotch-Setup.exe">Download MyNotch V23b</a>
     </div>
-    <p class="sub" id="dlnote" style="margin: 18px auto 0px;">Early build, made and tested on Windows 11. About 60 MB. You do not need to install anything else first.</p>
+    <p class="sub" id="dlnote" style="margin: 18px auto 0px;">Recommended release: V23b. Made and tested on Windows 11. 58.8 MB. You do not need to install anything else first.</p>
     
     <div class="warn rv" role="note" aria-labelledby="warnT">
-      <h3 id="warnT">Windows will warn you. That is expected.</h3>
-      <p>MyNotch is a new app and the installer is not code-signed yet, so Windows SmartScreen shows a blue box the first time. It does not mean the file is unsafe. It means Windows has not seen this file many times yet.</p>
-      <ol class="wsteps">
-        <li>
-          <div class="wpic" aria-hidden="true">
-            <div class="wbox"><b>Windows protected your PC</b><i>Microsoft Defender SmartScreen prevented an unrecognized app from starting.</i><u>More info</u></div>
-          </div>
-          <span><b>1.</b> On the blue box, click <b>More info</b>. It is a small link under the text.</span>
-        </li>
-        <li>
-          <div class="wpic" aria-hidden="true">
-            <div class="wbox"><b>Windows protected your PC</b><i>App: MyNotch-Setup-1.0.exe</i><span class="wbtns"><em>Run anyway</em><em class="dim">Don&rsquo;t run</em></span></div>
-          </div>
-          <span><b>2.</b> A new button, <b>Run anyway</b>, appears at the bottom. Click it, and the setup opens.</span>
-        </li>
-      </ol>
-      <p class="wmore">Want to check the file first? Its SHA-256 is on the <a href="https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/tag/v1.0" target="_blank" rel="noopener">release page</a>. In a terminal run <code>certutil -hashfile MyNotch-Setup-1.0.exe SHA256</code> and compare. Then <b>Run anyway</b> is safe to click.</p>
+      <h3 id="warnT">Verify your download</h3>
+      <p>The V23b installer is not code-signed yet, so Windows SmartScreen may warn you. Download only from the official GitHub release and verify the file before running it if you trust the publisher.</p>
+      <p class="wmore">In PowerShell, run <code>Get-FileHash .\MyNotch-Setup.exe -Algorithm SHA256</code> and compare it with the SHA-256 shown for the installer on the <a href="https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/tag/V23b" target="_blank" rel="noopener">V23b release page</a>. A matching checksum verifies the file matches the published release; it does not guarantee safety.</p>
     </div>
-    <p class="sub" style="margin: 10px auto 0px; font-size: 13px;">If the download doesn’t start, <a href="https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/tag/v1.0" target="_blank" rel="noopener">open the release page on GitHub</a> and choose <b>MyNotch-Setup-1.0.exe</b> under Assets.</p>
+    <p class="sub" style="margin: 10px auto 0px; font-size: 13px;">If the download doesn’t start, <a href="https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/tag/V23b" target="_blank" rel="noopener">open the release page on GitHub</a> and choose <b>MyNotch-Setup.exe</b> under Assets.</p>
     <details class="rv" style="margin: 26px auto 0px; max-width: 640px; text-align: left;">
       <summary style="cursor: pointer; font-weight: 600;">Need to build it yourself?</summary>
       <p class="sub" style="margin: 12px 0px 0px;">Run <code>Install MyNotch.bat</code> from the project folder, or <code>Build MSIX.bat</code> to get a Start menu app. Building from source needs the .NET 8 SDK. Running the installer does not.</p>
@@ -1163,9 +1149,9 @@ main,header.nav{position:relative;z-index:1}
 </script>
 <script>
 /* Download button: points at the GitHub release.
-   For a newer version, change v1.0 and the file name in RELEASE_URL below (and the text in the Install section). */
+   For a newer version, change V23b and the file name in RELEASE_URL below (and the text in the Install section). */
 (function(){
-  var RELEASE_URL = "https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/download/v1.0/MyNotch-Setup-1.0.exe";
+  var RELEASE_URL = "https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/download/V23b/MyNotch-Setup.exe";
   var b = document.getElementById('dl');
   if (!b) return;
   b.href = RELEASE_URL;
