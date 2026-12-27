@@ -2,7 +2,7 @@
 
 **A tiny notch for your Windows screen. Music, productivity, AI and widgets, one hover away.**
 
-[Download V23b](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/download/V23b/MyNotch-Setup.exe) · [Project website](https://rjvksharma762-glitch.github.io/Rajat-MyNotch/) · [Release notes](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/tag/V23b) · [Privacy policy](https://rjvksharma762-glitch.github.io/Rajat-MyNotch/privacy.html)
+[Download V23b](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/download/V23b/MyNotch-Setup.exe) · [Project website](https://rjvksharma762-glitch.github.io/Rajat-MyNotch/) · [Release notes](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/tag/V23b) · [Privacy policy](https://rjvksharma762-glitch.github.io/Rajat-MyNotch/privacy.html) · [Security policy](SECURITY.md)
 
 ![MyNotch Home with music controls and quick tools](screenshots/home.jpg)
 
@@ -48,7 +48,9 @@ These are real MyNotch app screenshots. Themes, content and layouts are customiz
 
 ### AI, search and apps
 - Ask AI with Alt + A: ChatGPT, Claude, Gemini, Perplexity, Ollama or a compatible custom service. Presets include Mistral, Groq, DeepSeek, OpenRouter, Together and xAI Grok.
-- API keys are stored in Windows Credential Manager. Optional Gmail and Calendar access is read-only; app data is sent to AI only with permission.
+- AI API keys and Google OAuth credentials are stored in Windows Credential Manager. Google integration is optional and uses read-only Gmail and Calendar permissions.
+- If sharing is enabled, relevant AI requests can include unread email senders, subjects and snippets, plus today’s calendar start times, titles and locations. Confirmation is enabled by default, but can be disabled in Settings → AI. Keep confirmation on and disable sharing for sensitive accounts.
+- Use trusted HTTPS endpoints for remote AI providers. HTTP is unencrypted and should only be used for a trusted local service such as Ollama on localhost.
 - Alt + Space searches apps, files, folders and Windows settings; it can also calculate and search the web.
 - Add apps from the Start menu, program files, shortcuts or files; arrange your launcher with real app icons.
 
@@ -98,9 +100,9 @@ The installer is not code-signed yet. Windows SmartScreen may show a warning. A 
 
 - Developed and tested on Windows 11. Windows 10 is not fully tested.
 - This is an early build: some features depend on Windows or third-party app support. Notification reading needs the MSIX build and notification access. Live market prices are not connected.
-- Settings and API credentials are local by design. Internet features contact their respective services; see the [privacy policy](https://rjvksharma762-glitch.github.io/Rajat-MyNotch/privacy.html).
+- Settings and credentials are stored locally; online features (including weather, lyrics, web icons, web media, AI and optional Google sign-in) contact their respective services. See the [V23b privacy policy](https://rjvksharma762-glitch.github.io/Rajat-MyNotch/privacy.html) for details.
 - To uninstall: Windows Settings > Apps > Installed apps > MyNotch > Uninstall. Settings remain in `%LocalAppData%\MyNotch` unless you remove them yourself.
 
 ## Feedback
 
-Found a bug or have an idea? [Open an issue](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/issues).
+Found a bug or have an idea? [Open an issue](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/issues). For a suspected security vulnerability, use [private vulnerability reporting](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/security/advisories/new) instead. Do not post credentials or personal data. See the [security policy](SECURITY.md).
