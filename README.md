@@ -1,81 +1,106 @@
+# MyNotch
+
+**A tiny notch for your Windows screen. Music, productivity, AI and widgets, one hover away.**
+
+[Download V23b](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/download/V23b/MyNotch-Setup.exe) · [Project website](https://rjvksharma762-glitch.github.io/Rajat-MyNotch/) · [Release notes](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/tag/V23b) · [Privacy policy](https://rjvksharma762-glitch.github.io/Rajat-MyNotch/privacy.html)
+
+![MyNotch Home with music controls and quick tools](screenshots/home.jpg)
+
+MyNotch is a lightweight Windows companion built with C#, WPF and .NET 8. It stays compact above your workspace, then expands into a full interactive island when you need it.
+
+## Recommended release: V23b
+
+V23b is the current recommended build for Windows 11, published on 20 December 2026. It brings together the island, the customizable closed bar, the music player and productivity tools.
+
+- **Four Now Playing styles:** Classic, Player pill, Pill on bar hover and Whole bar. The pill takes its accent from the album art and reacts to the PC's audio level without recording it.
+- **Optional auto-hide:** the notch can slide out of view while another app is in front; hold the middle mouse button at the screen's top edge to show it again. Line mode remains available as an alternative.
+- **Customizable Home:** arrange screenshot, snip, recording, apps and file shortcuts in Quick tools.
+- **Widgets and desktop buddies:** resize island widgets, pin them on the bar or place them on the desktop.
+- **AI and app launcher improvements:** add installed apps or OpenAI-compatible services directly from the notch, with optional read-only Google integration.
+
+## Screenshots
+
+These are real MyNotch app screenshots. Themes, content and layouts are customizable.
+
+| Media player | Widgets |
+|:--:|:--:|
+| ![Media player with vinyl and playback controls](screenshots/media.jpg) | ![Weather, clock and system widgets](screenshots/widgets.jpg) |
+| **AI connections** | **App launcher** |
+| ![Ask AI and AI connections](screenshots/ai.jpg) | ![App launcher and Add an app dialog](screenshots/addapp.jpg) |
+
+**Appearance and behavior**
+
+![Theme and behavior settings](screenshots/settings.jpg)
+
 ## Features
 
-MyNotch is a notch for the top of your Windows screen. It stays slim and out of the way, and opens into a full island when you hover it.
+### The bar and island
+- Customize the left, center and right of the slim bar with a status buddy, album art, clock, date, battery, privacy dots, timer, weather, CPU, Wi-Fi and more.
+- Open on hover, click or a hover delay; a quick pass-through is ignored. Opening the island leaves keyboard focus in your current app unless you use a text field.
+- Line mode for busy workspaces, optional complete notch auto-hide, multi-monitor placement and full-screen hiding.
+- Navigate Home, Media, Alerts, Calendar, Shelf, Widgets, AI, Apps, Timer and System with mouse, swipe or keyboard shortcuts.
 
-### The bar and the island
-- **Slim closed bar** with a status buddy, song art, clock, date, battery, camera/mic dots, timer, weather, CPU and Wi-Fi. You choose what goes on the left, centre and right.
-- **Opens on hover, click, or hover with a delay.** Quick pass-throughs are ignored, and opening it does not take your keyboard from the app you are using.
-- **Line mode:** when an app is in front, the bar shrinks to a thin line. Move the mouse to the top edge to open it.
-- **Hide while an app is in front** (optional): the bar slides out of the screen and comes back on a middle-mouse-button hold at the top edge.
-- **Multi-monitor support:** pick a display, or let it follow your mouse. It hides itself during full-screen video, games and slideshows.
-- **Pages:** Home, Media, Alerts, Calendar, Shelf, Widgets, AI, Apps, Timer and System. Switch with the mouse wheel, arrow keys, number keys or by swiping.
+### Music and media
+- Album art, spinning vinyl, previous-song and up-next tiles, seek bar, shuffle, repeat, volume and output switching.
+- Synced lyrics via LRCLIB where available; lyrics are cached locally.
+- Media controls work with Spotify, YouTube in the browser, Media Player and apps that expose Windows media controls. Shuffle and repeat depend on app support.
+- Web mini player for YouTube Music and other supported web media.
 
-### Music
-- **Media player** with album art, a spinning vinyl, previous song and up-next tiles, a seek bar, shuffle, repeat and a volume slider.
-- **Synced lyrics** from LRCLIB (free), cached on your PC.
-- **Output switcher** to change between speakers and headphones.
-- **Player pill** styles on Home and on the bar, which take their colour from the album art.
-- **Mini player** for web music, including YT Music.
-- Works with Spotify, YouTube in the browser, Media Player and any app that shows in the Windows media controls.
+### AI, search and apps
+- Ask AI with Alt + A: ChatGPT, Claude, Gemini, Perplexity, Ollama or a compatible custom service. Presets include Mistral, Groq, DeepSeek, OpenRouter, Together and xAI Grok.
+- API keys are stored in Windows Credential Manager. Optional Gmail and Calendar access is read-only; app data is sent to AI only with permission.
+- Alt + Space searches apps, files, folders and Windows settings; it can also calculate and search the web.
+- Add apps from the Start menu, program files, shortcuts or files; arrange your launcher with real app icons.
 
-### AI
-- **Ask AI from the notch** (Alt + A): ChatGPT, Claude, Gemini, Perplexity, a local model (Ollama), or any OpenAI-compatible service. Presets for Mistral, Groq, DeepSeek, OpenRouter, Together and xAI Grok.
-- **API keys are stored in Windows Credential Manager**, never in a settings file.
-- The AI can read your unread email subjects and today's calendar only if you allow it, and it asks first.
-
-### Search and apps
-- **Search** (Alt + Space) for apps, files, folders and Windows settings pages. It also does quick maths and web search.
-- **App launcher** with real app icons. Add apps from your Start menu, or browse for any program, shortcut or file.
-- **Google account** (read-only): unread Gmail, today's events, and new-email pop-ups.
-
-### Widgets and buddies
-- **Widgets** in four sizes: Flip clock, Weather, System rings, Ask AI, Screen time, App launcher, Network speed, Month calendar and more.
-- **Desktop widgets** that sit on your wallpaper, with a drag-to-arrange layout editor and a lock.
-- **Desktop buddies:** Cat, Plant, Jellyfish, Fish, Robot, Blob, Equalizer and Campfire. They dance to your music, calm down during focus timers, sleep at night, and look worried on low battery.
-
-### Productivity tools
-- **Focus timer:** Pomodoro, countdown timers and a stopwatch, with a progress line on the closed bar.
-- **Quick tools on Home:** Screenshot, Snip region, Screen recording and Any file, all editable.
-- **Clipboard history and file shelf:** drop files onto the notch to keep them handy.
-- **Window stash:** drag a window up to the notch to hide it, and bring it back from the System page.
-- **Alerts page** for your recent Windows notifications, grouped by app, with an "Ask AI" option to help you reply.
-- **Quick toggles:** Wi-Fi, Bluetooth, Dark mode and Mute.
-- **Camera and microphone dots** show which apps are using them. It reads what Windows reports and records nothing.
-- **Screen time** counted locally on your PC.
+### Widgets, buddies and productivity
+- Four widget sizes for flip clock, weather, battery/CPU/memory/volume, Ask AI, screen time, app launcher, network speed, calendar and more.
+- Desktop widgets with drag-to-arrange and layout lock. Desktop buddies react to music, focus timers, nighttime and battery levels.
+- Pomodoro, countdown and stopwatch; a timer progress line appears on the closed bar.
+- Quick tools for screenshot, snipping, screen recording and editable app/file shortcuts.
+- File shelf, clipboard history, window stash, camera/mic indicators, screen time and quick Wi-Fi, Bluetooth, dark mode and mute toggles.
+- Recent Windows alerts grouped by app when notification access is available; supported meeting controls for Teams, Zoom and Google Meet.
 
 ### Look and feel
-- **Themes:** Auto, Black, Light, Translucent, Glass, Soft glass, Mica and High contrast.
-- **Smooth animations** with Reduce motion and animation speed settings.
-- **Full settings window** with search, plus a live preview of the bar.
+- Auto, Black, Light, Translucent, Glass, Soft glass, Mica and High contrast themes.
+- Compact to extra-large sizes, animation speed and Reduce motion; searchable settings and live bar preview.
+- Settings apply locally in your Windows user profile.
 
-### Install and privacy
-- **Per-user installer** that needs no administrator rights, plus a build-from-source option (.NET 8).
-- **Local first:** settings stay on your PC in `%LocalAppData%\MyNotch`.
+## Install MyNotch V23b
 
-### Good to know
-- Built for Windows 11. Windows 10 is untested.
-- Early build, so things may break.
-- Not code-signed yet, so Windows SmartScreen may show a warning. Click **More info**, then **Run anyway**.
-- Markets shows your symbols, but live prices are not connected yet.
-- Reading other apps' notifications needs the MSIX build.
+1. [Download MyNotch-Setup.exe](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/download/V23b/MyNotch-Setup.exe) from the [V23b release](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/tag/V23b) (58.8 MB).
+2. Verify the SHA-256 checksum below, then run the installer if you trust the download. It is a per-user installer and does not need administrator rights.
+3. Launch MyNotch from your Start menu. Choose Start with Windows in its tray menu if you want it to launch automatically.
+4. Move your pointer to the top of your screen to open the notch.
 
-## Install
+### Verify the download
 
-1. Download [**MyNotch-Setup-1.0.exe**](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/download/v1.0/MyNotch-Setup-1.0.exe) (or open the [release page](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/tag/v1.0)).
-2. Double-click **MyNotch-Setup-1.0.exe**. It installs for you only, so it does not ask for administrator rights.
-3. Tick **Start MyNotch when I sign in to Windows** if you want it every day.
-4. Hover the top of your screen.
+```powershell
+Get-FileHash .\MyNotch-Setup.exe -Algorithm SHA256
+```
 
-### "Windows protected your PC"
+Expected SHA-256 for V23b:
 
-MyNotch is not code-signed yet, so Windows SmartScreen may show a blue box.
-Click **More info**, then **Run anyway**. 
+`9c9c4ce2d49e585a0795737b41819cfec3ad3fdb7d86dffc57347ba7d53cd3cb`
 
-    certutil -hashfile MyNotch-Setup-1.0.exe SHA256
+The installer is not code-signed yet. Windows SmartScreen may show a warning. A matching checksum verifies that your downloaded file matches the release asset; it is not a guarantee of safety.
 
-## Uninstall
+## Keyboard shortcuts
 
-Settings > Apps > Installed apps > MyNotch > Uninstall.
-Your settings stay in `%LocalAppData%\MyNotch` until you delete that folder.
+| Shortcut | Action |
+| --- | --- |
+| Alt + Space | Search apps, files and settings |
+| Alt + A | Ask AI |
+| Ctrl + Alt + Q | Open AWS Quick, if installed |
+| Esc | Close the island |
+| Arrow keys / numbers | Change pages when open |
 
+## Important notes
 
+- Developed and tested on Windows 11. Windows 10 is not fully tested.
+- This is an early build: some features depend on Windows or third-party app support. Notification reading needs the MSIX build and notification access. Live market prices are not connected.
+- Settings and API credentials are local by design. Internet features contact their respective services; see the [privacy policy](https://rjvksharma762-glitch.github.io/Rajat-MyNotch/privacy.html).
+- To uninstall: Windows Settings > Apps > Installed apps > MyNotch > Uninstall. Settings remain in `%LocalAppData%\MyNotch` unless you remove them yourself.
+
+## Feedback
+
+Found a bug or have an idea? [Open an issue](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/issues).
