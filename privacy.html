@@ -545,7 +545,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <p class="eyebrow">Privacy policy</p>
   <h1>What MyNotch does with your data</h1>
   <p class="lede">MyNotch is a small Windows app. This page explains, in plain words, what it keeps on your PC, what it sends over the internet, and who it sends it to.</p>
-  <p class="meta">Last updated: 27 November 2026 · Applies to MyNotch 1.0 (early build) · Written for the version made on 27 November 2026</p>
+  <p class="meta">Last updated: 27 December 2026 · Applies to the recommended MyNotch V23b release</p>
   <nav class="toc" aria-label="Contents"><b>On this page</b>
     <ol>
       <li><a href="#short">The short version</a></li>
@@ -568,69 +568,72 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section id="short">
   <h2>The short version</h2>
   <ul>
-    <li>MyNotch has <b>no account</b>, <b>no analytics</b>, <b>no crash reporting</b> and <b>no update checker</b>. It does not send anything to the people who made it.</li>
-    <li>It sends data over the internet <b>only when you use a feature that needs it</b>, and only to the service that feature uses: weather, an AI service you chose, or Google if you sign in.</li>
-    <li>Passwords and keys are stored in <b>Windows Credential Manager</b>, not in a file.</li>
+    <li>MyNotch has <b>no account</b>, <b>no analytics</b>, <b>no crash reporting</b> and <b>no update checker</b>. There is no MyNotch account or developer-operated telemetry service in V23b.</li>
+    <li>It can send data over the internet <b>when online features are used or enabled</b>, including weather, lyrics, website icons, the mini player, web search, AI services and optional Google sign-in.</li>
+    <li>AI API keys and Google OAuth credentials are stored in <b>Windows Credential Manager</b>, not in the settings file.</li>
     <li>MyNotch keeps a <b>14-day screen-time record</b> (which app was in front, per hour) on your PC only. It is never sent anywhere.</li>
-    <li>If you never add an AI key and never sign in to Google, the only thing MyNotch sends is the <b>weather city</b>, which is “New Delhi” until you change it. Turn the weather off and it sends nothing at all.</li>
+    <li>Google and AI connections are optional. Other online features can still contact their respective services. See the table below and disable the online features you do not want to use.</li>
   </ul>
 </section>
 
 <section id="who">
   <h2>Who we are</h2>
   <p>MyNotch is made by Rajat Sharma. In this policy, “we” means Rajat Sharma. You can reach me at the address in the <a href="#contact">Contact</a> section.</p>
-  <p>MyNotch is an <b>early build</b>. It is free to use, and we do not sell it or show ads in it.</p>
+  <p>V23b is the currently recommended release. It is free to use, and we do not sell it or show ads in it.</p>
 </section>
 
 <section id="local">
   <h2>What stays on your PC</h2>
-  <p>These things are kept on your PC and are never sent to us or to anyone else by MyNotch:</p>
+  <p>The app stores the following data locally. Online features also send the information described in the next section.</p>
   <ul>
     <li><b>Your settings</b>, such as theme, size, bar items, tiles and app buttons. They are saved in <code>%LocalAppData%\MyNotch\settings.json</code>.</li>
     <li><b>Clipboard history and the file shelf.</b> The history is kept in memory while MyNotch runs, up to the number of items you choose (10 by default). It is not written to disk.</li>
-    <li><b>Camera and microphone status, your music level, your open windows and your battery.</b> MyNotch reads these from Windows to show its dots, meeting buttons, buddies and window list. It does not record sound, video or screens.</li>
-    <li><b>Screen time.</b> While MyNotch runs, it counts which app is in front each second, when you are not idle, per hour and per app. It keeps the last <b>14 days</b> in <code>%LocalAppData%\MyNotch\screentime.json</code> and shows them in the Screen time widget. It stores app names and seconds only, not window titles, documents or anything you type. It stays on your PC. You can turn the widget off, and you can delete the file at any time.</li>
+    <li><b>Camera and microphone status, your music level, your open windows and your battery.</b> MyNotch reads these from Windows to show its dots, meeting buttons, buddies and window list. These status indicators do not themselves record sound or video.</li>
+    <li><b>Screen time.</b> While MyNotch runs, it counts which app is in front each second, when you are not idle, per hour and per app. It keeps the last <b>14 days</b> in <code>%LocalAppData%\MyNotch\screentime.json</code> and shows them in the Screen time widget. It stores app names and seconds only, not window titles, documents or anything you type. It stays on your PC. You can remove the widget; to clear the record, exit MyNotch and delete the screen-time file.</li>
     <li><b>Hidden windows list.</b> If you use the window stash, MyNotch saves the internal IDs of windows it has hidden, in <code>hidden-windows.txt</code>, so it can bring them back after a crash. It does not save their titles or content.</li>
     <li><b>App icons.</b> Icons for your app buttons are saved in <code>%LocalAppData%\MyNotch\icons</code> so they load quickly.</li>
     <li><b>AI keys and Google sign-in.</b> These go in <b>Windows Credential Manager</b>, under entries that start with “MyNotch”. They are not in <code>settings.json</code>.</li>
     <li><b>A log file.</b> MyNotch writes a line to <code>%LocalAppData%\MyNotch\crash.log</code> each time it starts, and the error details if it crashes. It is not uploaded. Look at it before you send it to anyone, because error details can include file paths.</li>
-    <li><b>Screenshots</b> you take with the Screenshot tile are saved in your Pictures folder and copied to the clipboard.</li>
+    <li><b>Screenshots</b> you take with the Screenshot tile are saved in your Pictures folder and copied to the clipboard. The screen recording shortcut opens Windows capture tools when you choose to record.</li>
+    <li><b>Lyrics and mini player.</b> Lyrics lookups are cached in the local MyNotch lyrics folder. The WebView2 mini player has its own local browser data, which may include sign-in cookies.</li>
   </ul>
 </section>
 
 <section id="sent">
   <h2>What is sent, and to whom</h2>
-  <p>MyNotch talks to the internet only for the features below. Each row says what is sent and who receives it. These services have their own privacy policies, which apply to what they receive.</p>
+  <p>The following features can contact online services, including in the background while enabled. Each row says what is sent and who receives it. These services have their own privacy policies, which apply to what they receive.</p>
   <div class="tbl" role="table" aria-label="Services MyNotch can contact">
     <div class="h" role="row"><span role="columnheader">Feature</span><span role="columnheader">What is sent</span><span role="columnheader">Who receives it</span></div>
     <div role="row"><b role="cell">Weather</b><span role="cell">The city name you typed, then that city’s coordinates, and your temperature unit</span><span role="cell">Open-Meteo (geocoding-api.open-meteo.com and api.open-meteo.com)</span></div>
-    <div role="row"><b role="cell">AI chat</b><span role="cell">The messages you type, the chat so far, and your own API key</span><span role="cell">The service you chose: OpenAI, Anthropic, Google (Gemini), Perplexity, Mistral, Groq, DeepSeek, OpenRouter, Together or xAI. A custom address you add receives it too. Ollama runs on your own PC at <code>localhost</code> and sends nothing outside it</span></div>
+    <div role="row"><b role="cell">AI chat</b><span role="cell">The messages you type, recent chat history, your API key (when required), and optional Google account context described below</span><span role="cell">The service you chose: OpenAI, Anthropic, Google (Gemini), Perplexity, Mistral, Groq, DeepSeek, OpenRouter, Together or xAI. A custom address you add receives it too. Ollama uses <code>localhost</code> by default; any custom or remote server receives the request</span></div>
     <div role="row"><b role="cell">Google sign-in (optional)</b><span role="cell">Your sign-in request, then requests for unread mail and today’s events</span><span role="cell">Google (accounts.google.com, gmail.googleapis.com and Google Calendar)</span></div>
-    <div role="row"><b role="cell">App icons</b><span role="cell">The website address of a link you added, to fetch its logo</span><span role="cell">Google’s favicon service (google.com/s2/favicons), and if that has no icon, the website itself</span></div>
-    <div role="row"><b role="cell">YouTube Music mini player</b><span role="cell">Whatever a normal web page sends, including your cookies if you sign in there</span><span role="cell">YouTube Music (Google)</span></div>
-    <div role="row"><b role="cell">Lyrics (off by default)</b><span role="cell">Song title and artist</span><span role="cell">LRCLIB (lrclib.net). This feature is switched off in this version, so nothing is sent unless you switch it on</span></div>
-    <div role="row"><b role="cell">Opening links</b><span role="cell">Nothing from MyNotch. It opens your own browser at the address</span><span role="cell">The site you open, for example Gmail, Google Calendar or Drive</span></div>
+    <div role="row"><b role="cell">App icons</b><span role="cell">The website domain of a link you added, to fetch its logo</span><span role="cell">Google’s favicon service (google.com/s2/favicons), and if that has no icon, the website itself</span></div>
+    <div role="row"><b role="cell">YouTube / YouTube Music mini player</b><span role="cell">Whatever a normal web page sends, including your cookies if you sign in there</span><span role="cell">YouTube or YouTube Music (Google), and other sites opened in the mini player</span></div>
+    <div role="row"><b role="cell">Lyrics (off by default)</b><span role="cell">Song title, artist and duration when available</span><span role="cell">LRCLIB (lrclib.net). This feature is switched off in this version, so nothing is sent unless you switch it on</span></div>
+    <div role="row"><b role="cell">Opening links</b><span role="cell">MyNotch opens the address or web search query in your browser</span><span role="cell">The destination site or your configured search engine, for example Bing, Google Calendar or Drive</span></div>
   </div>
-  <p>MyNotch does not add tracking IDs to any of these requests.</p>
+  <p>The receiving services may process your IP address, request details and other standard network information under their own policies. The website itself is hosted on GitHub Pages and uses Google Fonts; the hosting and font services may receive normal browser request information.</p>
 </section>
 
 <section id="google">
   <h2>Google sign-in</h2>
   <p>Signing in to Google is <b>optional</b>. If you do, MyNotch asks Google for <b>read-only</b> access to:</p>
   <ul>
-    <li><b>Gmail</b> (<code>gmail.readonly</code>): to show how many unread emails you have and who they are from.</li>
-    <li><b>Google Calendar</b> (<code>calendar.readonly</code>): to show today’s events.</li>
+    <li><b>Gmail</b> (<code>gmail.readonly</code>): to show unread email counts, senders and subjects, and retrieve message snippets for optional AI context. This permission is broader than those fields.</li>
+    <li><b>Google Calendar</b> (<code>calendar.readonly</code>): to show today’s events, including start times, titles and locations for optional AI context.</li>
     <li><b>Your email address</b>: to show which account is connected.</li>
   </ul>
-  <p>MyNotch cannot send, delete or change any email or event. What it reads is shown on your screen and is not saved to disk or sent anywhere else. Your sign-in token is stored in Windows Credential Manager.</p>
-  <p>MyNotch uses <b>your own</b> Google client ID and secret, which you create in your Google Cloud account, so the sign-in is between you and Google. To disconnect, choose <b>Sign out</b> on the AI page. MyNotch then asks Google to revoke the token and removes it from your PC. You can also remove access any time at <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>.</p>
-  <div class="note"><b>Google API Services:</b> MyNotch’s use of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</div>
+  <p>These Google API permissions are read-only; they do not authorize MyNotch to send, delete or change mail or events. Account information is displayed in the app and may be included in a request to your selected AI provider as explained below. OAuth uses a browser sign-in, PKCE and a local callback; the refresh token is stored in Windows Credential Manager.</p>
+  <p>MyNotch uses <b>your own</b> Google client ID and secret, which you create in your Google Cloud account, so the sign-in is between you and Google. To disconnect, choose <b>Sign out</b> on the AI page. MyNotch attempts to revoke the refresh token with Google and removes the stored refresh token and email address. The OAuth client ID and secret may remain in Credential Manager until you remove them manually. You can also remove access any time at <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>.</p>
+  <div class="note"><b>Google API Services:</b> Google account data is subject to the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements. Only share Google information with services whose handling of that data meets these requirements; keep sharing disabled if you are unsure.</div>
 </section>
 
 <section id="ai">
   <h2>AI chat</h2>
-  <p>When you ask an AI a question from MyNotch, <b>what you type and the chat so far are sent to the AI service you picked</b>, together with your own API key. We do not receive it, and we have no way to see it.</p>
+  <p>When you ask an AI a question from MyNotch, <b>what you type and the chat so far are sent to the AI service you picked</b>, along with your API key when required. There is no developer-operated relay for these requests.</p>
   <ul>
+    <li><b>Optional Google context:</b> If you connect Google and enable email or calendar sharing, relevant prompts may include up to 10 unread emails (sender, subject and text snippet) and today’s event start times, titles and locations in the request to the selected AI service. The sharing switches and confirmation prompt are enabled by default in V23b. You can decline the prompt or turn off either sharing switch. If you disable the confirmation prompt, relevant context can be sent without an additional prompt. Keep confirmation enabled and disable sharing for sensitive accounts.</li>
+    <li><b>Custom AI addresses:</b> V23b accepts HTTP as well as HTTPS. HTTP is not encrypted; use a trusted HTTPS endpoint for remote services, and HTTP only for a trusted local service such as Ollama on localhost.</li>
     <li>What that service does with your messages is covered by <b>its</b> privacy policy and terms. Some services keep messages, and some may use them to improve their models, depending on your plan.</li>
     <li>You pay that service directly for API use. This is separate from a ChatGPT Plus or Claude Pro subscription.</li>
     <li>For AWS Quick and Copilot, which have no chat connection for other apps, MyNotch copies your question to the clipboard and opens the app. It sends nothing itself.</li>
@@ -641,14 +644,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section id="none">
   <h2>What MyNotch never does</h2>
   <ul>
-    <li>It does not collect, sell or share your personal information, because it does not collect any.</li>
-    <li>It does not record your screen, camera, microphone or keystrokes.</li>
-    <li>It does not send your clipboard history, your screen time or your window list anywhere.</li>
+    <li>It does not sell personal data or include developer-operated analytics. Optional integrations transmit data as described above.</li>
+    <li>It does not continuously record your screen, camera, microphone or keystrokes. User-initiated capture shortcuts are described above.</li>
+    <li>It does not automatically upload clipboard history, screen-time records or the window list. Text you manually paste into an AI prompt is included in that request.</li>
     <li>It does not run ads or include advertising or tracking code.</li>
     <li>It does not require an account or an email address.</li>
     <li>It does not update itself or check for updates in the background.</li>
   </ul>
-  <p>The installer is currently <b>not code-signed</b>, so Windows may show a “Windows protected your PC” box the first time. That is a warning about the publisher not being known to Windows, not about your data.</p>
+  <p>The installer is currently <b>not code-signed</b>, so Windows may show a “Windows protected your PC” box the first time. Keep Windows security checks enabled. Verify the official release SHA-256 checksum; a matching checksum establishes file integrity, not that the software is safe. Read the <a href="https://github.com/rjvksharma762-glitch/Rajat-MyNotch/security/policy">security policy</a> for private vulnerability reporting.</p>
 </section>
 
 <section id="control">
@@ -656,26 +659,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <ul>
     <li><b>Turn features off.</b> Weather, meeting controls, privacy dots, widgets and more have their own switches in Settings.</li>
     <li><b>Disconnect AI services.</b> On the AI page, remove a service to delete its key from Credential Manager.</li>
-    <li><b>Sign out of Google</b> from the AI page.</li>
+    <li><b>Control Google sharing.</b> In Settings → AI, disable email and calendar sharing or leave the confirmation prompt enabled. Sign out of Google from the AI page and revoke access in your Google account if desired.</li>
     <li><b>Uninstall.</b> Go to Settings → Apps → Installed apps → MyNotch → Uninstall.</li>
-    <li><b>Remove everything that is left.</b> After uninstalling, delete the folder <code>%LocalAppData%\MyNotch</code>. It holds <code>settings.json</code>, <code>screentime.json</code>, <code>hidden-windows.txt</code>, <code>crash.log</code> and the <code>icons</code> folder. Then, in Windows Credential Manager, delete any entries that start with “MyNotch”.</li>
+    <li><b>Remove everything that is left.</b> After uninstalling, delete the folder <code>%LocalAppData%\MyNotch</code>. It holds <code>settings.json</code>, <code>screentime.json</code>, <code>hidden-windows.txt</code>, <code>crash.log</code> as well as local icon, lyric and mini-player browser caches. Then, in Windows Credential Manager, delete any entries that start with “MyNotch”.</li>
   </ul>
-  <p>Because we hold none of your data, there is nothing for us to delete on our side. If you want to ask a question or make a request anyway, write to us at the address below.</p>
+  <p>If you have shared data with a connected AI or web service, use that service’s privacy controls to manage or delete its copies. If you contact the maintainer directly, your message is handled to respond to your request.</p>
 </section>
 
 <section id="kids">
   <h2>Children</h2>
-  <p>MyNotch is not made for children under 13 and does not knowingly collect any information from anyone. The AI services you connect have their own age rules.</p>
+  <p>MyNotch is not made for children under 13. Optional third-party services may have their own age requirements.</p>
 </section>
 
 <section id="changes">
   <h2>Changes to this policy</h2>
-  <p>If MyNotch starts doing something new with data, we will update this page before it ships and change the date at the top. Please check it when you update.</p>
+  <p>Check the date and release at the top of this page when you update MyNotch. This page describes V23b; other releases may behave differently.</p>
 </section>
 
 <section id="contact">
   <h2>Contact</h2>
-  <p>Questions about this policy or your data:</p>
+  <p>Questions about this policy or your data (please do not send passwords, API keys or account tokens):</p>
   <p><a href="mailto:rjvksharma762@gmail.com">rjvksharma762@gmail.com</a></p>
   <p>Publisher: Rajat Sharma · Jammu and Kashmir, India</p>
 </section>
