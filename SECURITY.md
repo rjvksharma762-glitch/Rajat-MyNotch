@@ -2,7 +2,7 @@
 
 ## Release scope
 
-MyNotch V23b is the currently recommended release. Please report the version you tested. Older and experimental builds are not the recommended download. This policy does not promise a fixed support period or certify any release as free of vulnerabilities.
+MyNotch V25.3 is the currently recommended release. Please report the version you tested. Older and experimental builds are not the recommended download. This policy does not promise a fixed support period or certify any release as free of vulnerabilities.
 
 ## Report a vulnerability privately
 
@@ -14,10 +14,10 @@ Please allow time for the maintainer to investigate before publicly disclosing a
 
 ## Verify your download
 
-Download from the [official V23b release](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/tag/V23b). The installer is currently unsigned. Verify the SHA-256 checksum against the official release before installing; a checksum checks integrity, not whether software is safe. Keep Windows security protections enabled and do not run the installer if a security scan reports a threat.
+Download from the [official V25.3 release](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/tag/V25.3). The installer is currently unsigned. Verify the SHA-256 checksum against the official release before installing; a checksum checks integrity, not whether software is safe. Keep Windows security protections enabled and do not run the installer if a security scan reports a threat.
 
-Expected SHA-256 for V23b MyNotch-Setup.exe:
+Expected SHA-256 for V25.3 MyNotch-Setup.exe:
 
-`9c9c4ce2d49e585a0795737b41819cfec3ad3fdb7d86dffc57347ba7d53cd3cb`
+`ee2875e56baed445b30ba46f43688886a70cd380a8bc2fc1aab0c72871a249f2`
 
 See the [privacy policy](https://rjvksharma762-glitch.github.io/Rajat-MyNotch/privacy.html) for information about app data and optional integrations.

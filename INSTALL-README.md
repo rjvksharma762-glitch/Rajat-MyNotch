@@ -14,9 +14,11 @@ A notch for the top of your Windows screen. It shows your song, your timer and y
 ### "Windows protected your PC"
 
 MyNotch is not code-signed yet, so Windows SmartScreen may show a blue box.
-Click **More info**, then **Run anyway**. You can check the download is the one that was published by comparing its SHA-256 with [`MyNotch-Setup.sha256.txt`](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/latest/download/MyNotch-Setup.sha256.txt):
+Before running the installer, compare its SHA-256 with [`MyNotch-Setup.sha256.txt`](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/latest/download/MyNotch-Setup.sha256.txt):
 
     certutil -hashfile MyNotch-Setup.exe SHA256
+
+If the values differ, do not run the file. A matching checksum confirms that the file matches the release asset. It does not establish publisher identity.
 
 ## Uninstall
 
