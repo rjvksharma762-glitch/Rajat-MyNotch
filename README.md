@@ -23,9 +23,17 @@ MyNotch V25.3 (Windows build 1.0.25.3) keeps playback controls, track details an
 - **Widgets and desktop buddies:** resize island widgets, pin them on the bar or place them on the desktop.
 - **AI and app launcher improvements:** add installed apps or OpenAI-compatible services directly from the notch, with optional read-only Google integration.
 
+## Watch MyNotch V25.3
+
+[![Watch the 27-second MyNotch tour showing Home and quick tools](demo/poster.png)](https://rjvksharma762-glitch.github.io/Rajat-MyNotch/#demo)
+
+[Watch the silent tour](https://rjvksharma762-glitch.github.io/Rajat-MyNotch/#demo) · [Download the MP4](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/download/V25.3/MyNotch-V25.3.mp4)
+
+Follow a track change, open widgets and apps, and switch from Black to Glass.
+
 ## Screenshots
 
-These views are rendered from MyNotch V25.3 with illustrative media and widget data. Themes, content and layouts are customizable.
+These views are rendered from MyNotch V25.3 with sample tracks, widget data and chat messages. Themes, content and layouts are customizable.
 
 | Media player | Widgets |
 |:--:|:--:|
