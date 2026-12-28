@@ -2,17 +2,21 @@
 
 **A tiny notch for your Windows screen. Music, productivity, AI and widgets, one hover away.**
 
-[Download V25.4](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/download/V25.4/MyNotch-Setup.exe) · [Project website](https://rjvksharma762-glitch.github.io/Rajat-MyNotch/) · [Release notes](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/tag/V25.4) · [Privacy policy](https://rjvksharma762-glitch.github.io/Rajat-MyNotch/privacy.html) · [Security policy](SECURITY.md)
+[Download V25.5](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/download/V25.5/MyNotch-Setup.exe) · [Project website](https://rjvksharma762-glitch.github.io/Rajat-MyNotch/) · [Release notes](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/tag/V25.5) · [Privacy policy](https://rjvksharma762-glitch.github.io/Rajat-MyNotch/privacy.html) · [Security policy](SECURITY.md)
 
 ![MyNotch Home with music controls and quick tools](screenshots/v25.3/home.png)
 
 MyNotch is a lightweight Windows companion built with C#, WPF and .NET 8. It stays compact above your workspace, then expands into a full interactive island when you need it.
 
-## Recommended release V25.4
+## Recommended release V25.5
+
+![Mini-player toolbar with Back, Music, YouTube, Hide and Close](screenshots/v25.5/mini-player.png)
+
+The YouTube mini player now labels all five buttons. Hide keeps music playing. Close stops playback. The toolbar has readable tooltips and no white strip along the top. At narrow widths, the title moves above the controls.
 
 When Windows can’t provide a notification sender’s name, MyNotch now shows “App” and keeps the notification text. A failed read no longer interrupts the interface with an error dialog.
 
-MyNotch V25.4 (Windows build 1.0.25.4) keeps playback controls, track details and album art in sync across Home, Media and the closed bar.
+MyNotch V25.5 (Windows build 1.0.25.5) keeps playback controls, track details and album art in sync across Home, Media and the closed bar.
 
 - **YouTube Music** shows its icon beside the album art in Whole Bar mode. Long titles scroll when motion is enabled. When the next cover is late, the bar temporarily shows a placeholder.
 - **Audio output** shows the current speaker or headphone name in Media. The vertical volume slider now increases upward.
@@ -88,9 +92,9 @@ These views are rendered from MyNotch V25.3 with sample tracks, widget data and 
 - Compact to extra-large sizes, animation speed and Reduce motion; searchable settings and live bar preview.
 - Settings apply locally in your Windows user profile.
 
-## Install MyNotch V25.4
+## Install MyNotch V25.5
 
-1. [Download MyNotch-Setup.exe](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/download/V25.4/MyNotch-Setup.exe) from the [V25.4 release](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/tag/V25.4) (67.7 MB).
+1. [Download MyNotch-Setup.exe](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/download/V25.5/MyNotch-Setup.exe) from the [V25.5 release](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/tag/V25.5) (67.7 MB).
 2. Verify the SHA-256 checksum below, then run the installer if you trust the download. It is a per-user installer and does not need administrator rights.
 3. Launch MyNotch from your Start menu. Choose Start with Windows in its tray menu if you want it to launch automatically.
 4. Move your pointer to the top of your screen to open the notch.
@@ -101,9 +105,9 @@ These views are rendered from MyNotch V25.3 with sample tracks, widget data and 
 Get-FileHash .\MyNotch-Setup.exe -Algorithm SHA256
 ```
 
-Expected SHA-256 for V25.4:
+Expected SHA-256 for V25.5:
 
-`2b2944934192d388a43f7c175bfdebe56ea2e8476a7b830286e56dbf9b90416c`
+`a6cc14b7203a22eadb9a42ef04ca8a57970d142530e0fcd7f706bd5363938fb1`
 
 The installer is not code-signed yet. Windows SmartScreen may show a warning. A matching checksum verifies that your downloaded file matches the release asset; it is not a guarantee of safety.
 
@@ -121,7 +125,7 @@ The installer is not code-signed yet. Windows SmartScreen may show a warning. A 
 
 - Developed and tested on Windows 11. Windows 10 is not fully tested.
 - This is an early build: some features depend on Windows or third-party app support. Notification reading needs the MSIX build and notification access. Live market prices are not connected.
-- Settings and credentials are stored locally; online features (including weather, lyrics, web icons, web media, AI and optional Google sign-in) contact their respective services. See the [V25.4 privacy policy](https://rjvksharma762-glitch.github.io/Rajat-MyNotch/privacy.html) for details.
+- Settings and credentials are stored locally; online features (including weather, lyrics, web icons, web media, AI and optional Google sign-in) contact their respective services. See the [V25.5 privacy policy](https://rjvksharma762-glitch.github.io/Rajat-MyNotch/privacy.html) for details.
 - To uninstall: Windows Settings > Apps > Installed apps > MyNotch > Uninstall. Settings remain in `%LocalAppData%\MyNotch` unless you remove them yourself.
 
 ## Feedback
