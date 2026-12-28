@@ -4,7 +4,7 @@
 
 [Download V25.3](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/download/V25.3/MyNotch-Setup.exe) · [Project website](https://rjvksharma762-glitch.github.io/Rajat-MyNotch/) · [Release notes](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/tag/V25.3) · [Privacy policy](https://rjvksharma762-glitch.github.io/Rajat-MyNotch/privacy.html) · [Security policy](SECURITY.md)
 
-![MyNotch Home with music controls and quick tools](screenshots/home.jpg)
+![MyNotch Home with music controls and quick tools](screenshots/v25.3/home.png)
 
 MyNotch is a lightweight Windows companion built with C#, WPF and .NET 8. It stays compact above your workspace, then expands into a full interactive island when you need it.
 
@@ -25,17 +25,23 @@ MyNotch V25.3 (Windows build 1.0.25.3) keeps playback controls, track details an
 
 ## Screenshots
 
-These are real MyNotch app screenshots. Themes, content and layouts are customizable.
+These views are rendered from MyNotch V25.3 with illustrative media and widget data. Themes, content and layouts are customizable.
 
 | Media player | Widgets |
 |:--:|:--:|
-| ![Media player with vinyl and playback controls](screenshots/media.jpg) | ![Weather, clock and system widgets](screenshots/widgets.jpg) |
+| ![Media player with vinyl and playback controls](screenshots/v25.3/media.png) | ![Clock, music, timer and system widgets](screenshots/v25.3/widgets.png) |
 | **AI connections** | **App launcher** |
-| ![Ask AI and AI connections](screenshots/ai.jpg) | ![App launcher and Add an app dialog](screenshots/addapp.jpg) |
+| ![Ask AI and AI connections](screenshots/v25.3/ai.png) | ![App launcher with Add app tile](screenshots/v25.3/addapp.png) |
 
 **Appearance and behavior**
 
-![Theme and behavior settings](screenshots/settings.jpg)
+| Black theme | Glass theme |
+|:--:|:--:|
+| ![Theme and behavior settings](screenshots/v25.3/settings.png) | ![Glass theme settings](screenshots/v25.3/glass.png) |
+
+**Compact Whole Bar mode**
+
+![Compact bar with media artwork and track details](screenshots/v25.3/bar.png)
 
 ## Features
 
