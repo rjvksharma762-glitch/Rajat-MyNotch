@@ -545,7 +545,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <p class="eyebrow">Privacy policy</p>
   <h1>What MyNotch does with your data</h1>
   <p class="lede">MyNotch is a small Windows app. This page explains, in plain words, what it keeps on your PC, what it sends over the internet, and who it sends it to.</p>
-  <p class="meta">Last updated: 28 December 2026 · Applies to the recommended MyNotch V25.5 release</p>
+  <p class="meta">Last updated: 30 December 2026 · Applies to the recommended MyNotch V26.3 release</p>
   <nav class="toc" aria-label="Contents"><b>On this page</b>
     <ol>
       <li><a href="#short">The short version</a></li>
@@ -568,7 +568,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section id="short">
   <h2>The short version</h2>
   <ul>
-    <li>MyNotch has <b>no account</b>, <b>no analytics</b>, <b>no crash reporting</b> and <b>no update checker</b>. There is no MyNotch account or developer-operated telemetry service in V25.5.</li>
+    <li>MyNotch has <b>no account</b>, <b>no analytics</b> and <b>no automatic crash reporting</b>. There is no MyNotch account or developer-operated telemetry service in V26.3.</li>
     <li>It can send data over the internet <b>when online features are used or enabled</b>, including weather, lyrics, website icons, the mini player, web search, AI services and optional Google sign-in.</li>
     <li>AI API keys and Google OAuth credentials are stored in <b>Windows Credential Manager</b>, not in the settings file.</li>
     <li>MyNotch keeps a <b>14-day screen-time record</b> (which app was in front, per hour) on your PC only. It is never sent anywhere.</li>
@@ -579,7 +579,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section id="who">
   <h2>Who we are</h2>
   <p>MyNotch is made by Rajat Sharma. In this policy, “we” means Rajat Sharma. You can reach me at the address in the <a href="#contact">Contact</a> section.</p>
-  <p>V25.5 is the currently recommended release. It is free to use, and we do not sell it or show ads in it.</p>
+  <p>V26.3 is the currently recommended release. It is free to use, and we do not sell it or show ads in it.</p>
 </section>
 
 <section id="local">
@@ -593,6 +593,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <li><b>Hidden windows list.</b> If you use the window stash, MyNotch saves the internal IDs of windows it has hidden, in <code>hidden-windows.txt</code>, so it can bring them back after a crash. It does not save their titles or content.</li>
     <li><b>App icons.</b> Icons for your app buttons are saved in <code>%LocalAppData%\MyNotch\icons</code> so they load quickly.</li>
     <li><b>AI keys and Google sign-in.</b> These go in <b>Windows Credential Manager</b>, under entries that start with “MyNotch”. They are not in <code>settings.json</code>.</li>
+    <li><b>Recovery and updates.</b> MyNotch keeps the previous settings file in <code>%LocalAppData%\MyNotch\Backups</code>, a local restart timestamp and downloaded installers in <code>%LocalAppData%\MyNotch\Updates</code>. Saved player favorites and window placement are part of your settings.</li>
     <li><b>A log file.</b> MyNotch writes a line to <code>%LocalAppData%\MyNotch\crash.log</code> each time it starts, and the error details if it crashes. It is not uploaded. Look at it before you send it to anyone, because error details can include file paths.</li>
     <li><b>Screenshots</b> you take with the Screenshot tile are saved in your Pictures folder and copied to the clipboard. The screen recording shortcut opens Windows capture tools when you choose to record.</li>
     <li><b>Lyrics and mini player.</b> Lyrics lookups are cached in the local MyNotch lyrics folder. The WebView2 mini player has its own local browser data, which may include sign-in cookies.</li>
@@ -605,6 +606,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="tbl" role="table" aria-label="Services MyNotch can contact">
     <div class="h" role="row"><span role="columnheader">Feature</span><span role="columnheader">What is sent</span><span role="columnheader">Who receives it</span></div>
     <div role="row"><b role="cell">Weather</b><span role="cell">The city name you typed, then that city’s coordinates, and your temperature unit</span><span role="cell">Open-Meteo (geocoding-api.open-meteo.com and api.open-meteo.com)</span></div>
+    <div role="row"><b role="cell">Updates</b><span role="cell">Daily checks are enabled by default. MyNotch requests the latest release with its version and standard network information. Downloading an installer also requests the selected release file. Automatic downloads are optional.</span><span role="cell">GitHub and its download servers</span></div>
     <div role="row"><b role="cell">AI chat</b><span role="cell">The messages you type, recent chat history, your API key (when required), and optional Google account context described below</span><span role="cell">The service you chose: OpenAI, Anthropic, Google (Gemini), Perplexity, Mistral, Groq, DeepSeek, OpenRouter, Together or xAI. A custom address you add receives it too. Ollama uses <code>localhost</code> by default; any custom or remote server receives the request</span></div>
     <div role="row"><b role="cell">Google sign-in (optional)</b><span role="cell">Your sign-in request, then requests for unread mail and today’s events</span><span role="cell">Google (accounts.google.com, gmail.googleapis.com and Google Calendar)</span></div>
     <div role="row"><b role="cell">App icons</b><span role="cell">The website domain of a link you added, to fetch its logo</span><span role="cell">Google’s favicon service (google.com/s2/favicons), and if that has no icon, the website itself</span></div>
@@ -632,8 +634,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <h2>AI chat</h2>
   <p>When you ask an AI a question from MyNotch, <b>what you type and the chat so far are sent to the AI service you picked</b>, along with your API key when required. There is no developer-operated relay for these requests.</p>
   <ul>
-    <li><b>Optional Google context:</b> If you connect Google and enable email or calendar sharing, relevant prompts may include up to 10 unread emails (sender, subject and text snippet) and today’s event start times, titles and locations in the request to the selected AI service. The sharing switches and confirmation prompt are enabled by default in V25.5. You can decline the prompt or turn off either sharing switch. If you disable the confirmation prompt, relevant context can be sent without an additional prompt. Keep confirmation enabled and disable sharing for sensitive accounts.</li>
-    <li><b>Custom AI addresses:</b> V25.5 accepts HTTP as well as HTTPS. HTTP is not encrypted; use a trusted HTTPS endpoint for remote services, and HTTP only for a trusted local service such as Ollama on localhost.</li>
+    <li><b>Optional Google context:</b> If you connect Google and enable email or calendar sharing, relevant prompts may include up to 10 unread emails (sender, subject and text snippet) and today’s event start times, titles and locations in the request to the selected AI service. The sharing switches and confirmation prompt are enabled by default in V26.3. You can decline the prompt or turn off either sharing switch. If you disable the confirmation prompt, relevant context can be sent without an additional prompt. Keep confirmation enabled and disable sharing for sensitive accounts.</li>
+    <li><b>Custom AI addresses:</b> V26.3 accepts HTTP as well as HTTPS. HTTP is not encrypted; use a trusted HTTPS endpoint for remote services, and HTTP only for a trusted local service such as Ollama on localhost.</li>
     <li>What that service does with your messages is covered by <b>its</b> privacy policy and terms. Some services keep messages, and some may use them to improve their models, depending on your plan.</li>
     <li>You pay that service directly for API use. This is separate from a ChatGPT Plus or Claude Pro subscription.</li>
     <li>For AWS Quick and Copilot, which have no chat connection for other apps, MyNotch copies your question to the clipboard and opens the app. It sends nothing itself.</li>
@@ -649,7 +651,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <li>It does not automatically upload clipboard history, screen-time records or the window list. Text you manually paste into an AI prompt is included in that request.</li>
     <li>It does not run ads or include advertising or tracking code.</li>
     <li>It does not require an account or an email address.</li>
-    <li>It does not update itself or check for updates in the background.</li>
+    <li>It does not install updates without approval. You can disable daily checks in Settings.</li>
   </ul>
   <p>The installer is currently <b>not code-signed</b>, so Windows may show a “Windows protected your PC” box the first time. Keep Windows security checks enabled. Verify the official release SHA-256 checksum; a matching checksum establishes file integrity, not that the software is safe. Read the <a href="https://github.com/rjvksharma762-glitch/Rajat-MyNotch/security/policy">security policy</a> for private vulnerability reporting.</p>
 </section>
@@ -673,7 +675,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <section id="changes">
   <h2>Changes to this policy</h2>
-  <p>Check the date and release at the top of this page when you update MyNotch. This page describes V25.5; other releases may behave differently.</p>
+  <p>Check the date and release at the top of this page when you update MyNotch. This page describes V26.3; other releases may behave differently.</p>
 </section>
 
 <section id="contact">
