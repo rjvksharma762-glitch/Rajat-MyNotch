@@ -4,7 +4,7 @@
 
 [Download V26.3](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/download/V26.3/MyNotch-Setup.exe) · [Project website](https://rjvksharma762-glitch.github.io/Rajat-MyNotch/) · [Release notes](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/tag/V26.3) · [Privacy policy](https://rjvksharma762-glitch.github.io/Rajat-MyNotch/privacy.html) · [Security policy](SECURITY.md)
 
-![MyNotch Home with music controls and quick tools](screenshots/v25.3/home.png)
+![MyNotch Home with music controls and quick tools](screenshots/v26.3/home.png)
 
 MyNotch is a lightweight Windows companion built with C#, WPF and .NET 8. It stays compact above your workspace, then expands into a full interactive island when you need it.
 
@@ -43,33 +43,43 @@ MyNotch V26.3 for Windows 11 x64 · Build 1.0.26.3
 - **Widgets and desktop buddies:** resize island widgets, pin them on the bar or place them on the desktop.
 - **AI and app launcher improvements:** add installed apps or OpenAI-compatible services directly from the notch, with optional read-only Google integration.
 
-## Watch MyNotch V25.3
+## Watch MyNotch V26.3
 
-[![Watch the 27-second MyNotch tour showing Home and quick tools](demo/poster.png)](https://rjvksharma762-glitch.github.io/Rajat-MyNotch/#demo)
+[![Watch the 42-second MyNotch tour featuring Mini Player 2.0](demo/poster-v26.3.png)](https://rjvksharma762-glitch.github.io/Rajat-MyNotch/#demo)
 
-[Watch the silent tour](https://rjvksharma762-glitch.github.io/Rajat-MyNotch/#demo) · [Download the MP4](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/download/V25.3/MyNotch-V25.3.mp4)
+[Watch the silent tour](https://rjvksharma762-glitch.github.io/Rajat-MyNotch/#demo) · [Download the MP4](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/download/V26.3/MyNotch-V26.3.mp4)
 
-Follow a track change, open widgets and apps, and switch from Black to Glass.
+Watch Mini Player 2.0 seek and switch tracks, then explore alert history, widgets, AI, app shortcuts, themes and GitHub update settings.
 
 ## Screenshots
 
-These views are rendered from MyNotch V25.3 with sample tracks, widget data and chat messages. Themes, content and layouts are customizable.
+[Download all 13 PNGs, including the toolbar (ZIP)](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/download/V26.3/MyNotch-V26.3-screenshots.zip)
+
+These views are rendered from MyNotch V26.3 with sample tracks, widget data and chat messages. Themes, content and layouts are customizable.
 
 | Media player | Widgets |
 |:--:|:--:|
-| ![Media player with vinyl and playback controls](screenshots/v25.3/media.png) | ![Clock, music, timer and system widgets](screenshots/v25.3/widgets.png) |
+| ![Media player with vinyl and playback controls](screenshots/v26.3/media.png) | ![Clock, music, timer and system widgets](screenshots/v26.3/widgets.png) |
 | **AI connections** | **App launcher** |
-| ![Ask AI and AI connections](screenshots/v25.3/ai.png) | ![App launcher with Add app tile](screenshots/v25.3/addapp.png) |
+| ![Ask AI and AI connections](screenshots/v26.3/ai.png) | ![App launcher with Add app tile](screenshots/v26.3/addapp.png) |
+
+**New in V26.3**
+
+| Compact player and seek bar | Updated artwork after skipping |
+|:--:|:--:|
+| ![Mini Player 2.0 with the Full player button, timeline and More menu](screenshots/v26.3/compact.png) | ![New song title and album cover](screenshots/v26.3/next.png) |
+| **Individual alert history** | **Update preferences** |
+| ![Alerts from Calendar and Mail](screenshots/v26.3/alerts.png) | ![Daily checks, automatic download option and Check now button](screenshots/v26.3/updates.png) |
 
 **Appearance and behavior**
 
 | Black theme | Glass theme |
 |:--:|:--:|
-| ![Theme and behavior settings](screenshots/v25.3/settings.png) | ![Glass theme settings](screenshots/v25.3/glass.png) |
+| ![Theme and behavior settings](screenshots/v26.3/settings.png) | ![Glass theme settings](screenshots/v26.3/glass.png) |
 
 **Compact Whole Bar mode**
 
-![Compact bar with media artwork and track details](screenshots/v25.3/bar.png)
+![Compact bar with media artwork and track details](screenshots/v26.3/bar.png)
 
 ## Features
 
