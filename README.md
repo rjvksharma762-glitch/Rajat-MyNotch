@@ -2,17 +2,28 @@
 
 **A tiny notch for your Windows screen. Music, productivity, AI and widgets, one hover away.**
 
-[Download V26.3](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/download/V26.3/MyNotch-Setup.exe) · [Project website](https://rjvksharma762-glitch.github.io/Rajat-MyNotch/) · [Release notes](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/tag/V26.3) · [Privacy policy](https://rjvksharma762-glitch.github.io/Rajat-MyNotch/privacy.html) · [Security policy](SECURITY.md)
+[Download V26.4](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/download/V26.4/MyNotch-Setup.exe) · [Project website](https://rjvksharma762-glitch.github.io/Rajat-MyNotch/) · [Release notes](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/tag/V26.4) · [Privacy policy](https://rjvksharma762-glitch.github.io/Rajat-MyNotch/privacy.html) · [Security policy](SECURITY.md)
 
 ![MyNotch Home with music controls and quick tools](screenshots/v26.3/home.png)
 
 MyNotch is a lightweight Windows companion built with C#, WPF and .NET 8. It stays compact above your workspace, then expands into a full interactive island when you need it.
 
-## Recommended release V26.3
+## Recommended release V26.4
 
 ![Mini-player toolbar with Back, Music, YouTube, Compact, Hide and Close](screenshots/v26.3/mini-player.png)
 
-MyNotch V26.3 for Windows 11 x64 · Build 1.0.26.3
+MyNotch V26.4 for Windows 11 x64 · Build 1.0.26.4
+
+### What's new in V26.4
+
+- **Keyboard shortcuts.** In Settings → Behavior → Keyboard shortcuts, change or disable Search, Ask AI and AWS Quick individually. If another app owns the new shortcut, MyNotch tries to restore your previous one.
+- **Multiple displays.** Select a monitor by its Windows device name. If it disconnects, the notch moves to the primary display. The mini player rechecks its position when the display layout changes.
+- **Music and artwork.** The player refreshes when the page title or audio changes, retries missing track details and uses the album artist when the artist is missing. Browser and title checks improve source detection. Spotify Web gets a green play badge.
+- **Animation and memory use.** The cover and waveform share a timer. Paused playback and reduced motion use fewer updates, and decoded artwork is limited to 768 pixels on its longest side. Reversing an animation skips the usual delay.
+- **Local diagnostics.** Open Settings → About → Diagnostics for a summary. Detailed crash logs rotate at 1 MiB. MyNotch does not send crash reports automatically.
+- **Setup and updates.** Fixed a setup error that could stop installation before it started. Setup now records version information and logs. The updater retries temporary HTTP failures once and verifies the installer size and SHA-256 before offering installation.
+
+Some browsers hide track titles and may show a browser badge. When restoring paused playback, artwork may appear after Windows sends the cover.
 
 ### Mini Player 2.0
 
@@ -116,9 +127,9 @@ These views are rendered from MyNotch V26.3 with sample tracks, widget data and 
 - Compact to extra-large sizes, animation speed and Reduce motion; searchable settings and live bar preview.
 - Settings apply locally in your Windows user profile.
 
-## Install MyNotch V26.3
+## Install MyNotch V26.4
 
-1. [Download MyNotch-Setup.exe](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/download/V26.3/MyNotch-Setup.exe) from the [V26.3 release](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/tag/V26.3) (67.7 MB).
+1. [Download MyNotch-Setup.exe](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/download/V26.4/MyNotch-Setup.exe) from the [V26.4 release](https://github.com/rjvksharma762-glitch/Rajat-MyNotch/releases/tag/V26.4) (67.7 MB).
 2. Verify the SHA-256 checksum below, then run the installer if you trust the download. It is a per-user installer and does not need administrator rights.
 3. Launch MyNotch from your Start menu. Choose Start with Windows in its tray menu if you want it to launch automatically.
 4. Move your pointer to the top of your screen to open the notch.
@@ -129,15 +140,15 @@ These views are rendered from MyNotch V26.3 with sample tracks, widget data and 
 Get-FileHash .\MyNotch-Setup.exe -Algorithm SHA256
 ```
 
-Expected SHA-256 for V26.3:
+Expected SHA-256 for V26.4:
 
-`3208be5d1facf11fa6be176033544b526ba39fcaabfe1f88643bb44f990a76bb`
+`1c19d5d4b05badd8a58557e3a36f883db32e88169a22053d5505337cab1029f1`
 
 The installer is not code-signed yet. Windows SmartScreen may show a warning. A matching checksum verifies that your downloaded file matches the release asset; it is not a guarantee of safety.
 
 ## Keyboard shortcuts
 
-| Shortcut | Action |
+| Default shortcut | Action |
 | --- | --- |
 | Alt + Space | Search apps, files and settings |
 | Alt + A | Ask AI |
@@ -149,7 +160,7 @@ The installer is not code-signed yet. Windows SmartScreen may show a warning. A 
 
 - Developed and tested on Windows 11. Windows 10 is not fully tested.
 - This is an early build: some features depend on Windows or third-party app support. Notification reading needs the MSIX build and notification access. Live market prices are not connected.
-- Settings and credentials are stored locally; online features (including GitHub update checks, weather, lyrics, web icons, web media, AI and optional Google sign-in) contact their respective services. See the [V26.3 privacy policy](https://rjvksharma762-glitch.github.io/Rajat-MyNotch/privacy.html) for details.
+- Settings and credentials are stored locally; online features (including GitHub update checks, weather, lyrics, web icons, web media, AI and optional Google sign-in) contact their respective services. See the [V26.4 privacy policy](https://rjvksharma762-glitch.github.io/Rajat-MyNotch/privacy.html) for details.
 - To uninstall: Windows Settings > Apps > Installed apps > MyNotch > Uninstall. Settings remain in `%LocalAppData%\MyNotch` unless you remove them yourself.
 
 ## Feedback
